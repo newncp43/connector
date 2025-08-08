@@ -1,6 +1,6 @@
 // src/app/chat/page.tsx
 
-'use client';
+"use client";
 
 import React from 'react';
 import ChatBubble from '@/components/ChatBubble';

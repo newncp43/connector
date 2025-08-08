@@ -1,6 +1,4 @@
-// 'use client' - ประกาศว่า component นี้เป็น Client Component ใน Next.js
-// หมายถึง component นี้จะทำงานบนฝั่งเบราว์เซอร์ของผู้ใช้งาน ซึ่งสามารถใช้ Hooks และจัดการ event ต่างๆ ได้
-'use client';
+"use client";
 
 // Import Hooks และ Library ที่จำเป็น
 import React, { useState, useRef, ChangeEvent, MouseEvent, useEffect } from 'react';
@@ -12,7 +10,7 @@ import { useSendMessage } from '@/hooks/useSendMessage';
 
 import { useSearchParams } from 'next/navigation';
 import { SendMessagePayload, TextMessage, ImageMessage } from '@/types/chat';
-import { useChatMessages } from '@/hooks/useChatMessages';
+// import { useChatMessages } from '@/hooks/useChatMessages';
 import { useChatContext } from '@/context/ChatContext';
 
 // กำหนดค่าคงที่สำหรับความสูงของช่องพิมพ์

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React, { useState, useRef, useEffect } from 'react';
 import { useChatMessages } from '@/hooks/useChatMessages'
 import Image from "next/image";
