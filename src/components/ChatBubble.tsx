@@ -128,9 +128,9 @@ const ChatBubble = () => {
 
   return (
     <>
-      <div className="flex items-center justify-between p-4 bg-[#000000]">
-        <h1 className=" text-[white] text-lg font-semibold">{userData?.Name || "User"}</h1>
-        <button className="p-2 bg-[#FF2B56] text-white rounded-md cursor-pointer">
+      <div className="flex items-center justify-between p-2 bg-[#000000]">
+        <h1 className=" text-[white] text-base font-semibold">{userData?.Name || "User"}</h1>
+        <button className="p-1 bg-[#FF2B56] text-white text-sm rounded-md cursor-pointer">
             End chat
         </button>
       </div>
