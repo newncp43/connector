@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   title: "Tiktok Chat",
   description: "Tiktok Chat App",
   icons: {
-    icon: "/tiktok-icon.png", // ตั้งค่า Favicon
-    apple: "/tiktok-icon.png", // ตั้งค่า Apple Touch Icon
+    icon: "/tiktok-icon.ico", // ตั้งค่า Favicon
+    apple: "/tiktok-icon.ico", // ตั้งค่า Apple Touch Icon
   },
 };
 
