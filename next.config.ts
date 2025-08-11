@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",  // ทุกหน้า
+        source: "/:path*", // ทุกหน้า
         headers: [
           {
             key: "X-Frame-Options",
