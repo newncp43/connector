@@ -14,11 +14,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: "/(.*)",  // ทุกหน้า
         headers: [
           {
             key: "X-Frame-Options",
-            value: "ALLOW-FROM https://dohomecrm--uat.sandbox.lightning.force.com"
+            value: ""
           },
           {
             key: "Content-Security-Policy",
@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
         ]
       }
     ];
-  }
+  },
 };
 
 export default nextConfig;
