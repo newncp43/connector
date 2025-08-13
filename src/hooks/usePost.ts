@@ -241,6 +241,8 @@ export async function likeComment(
   replyId?: string,
   liked?: boolean
 ) {
+  const searchParams = useSearchParams()
+  const organizeId = searchParams.get('organizeId') || '';
   let basePath = getOrgPath(organizeId).join('/') + `/post/${postId}/comment`
 
   // let basePath :string = `Organizes/0DEV0rgRAndDConnectX/connector/tiktokAccount/channel/-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a/post/${postId}/comment`;
