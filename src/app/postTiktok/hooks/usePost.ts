@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { db } from '@/lib/firebase'
+import { db } from '../lib/firebase';
 import {
   collection,
   onSnapshot,
@@ -82,7 +82,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
 
     // Document reference for the post
     const basePath = getOrgPath(organizeId)
-    const postDocRef = doc(db, ...basePath, 'post', postId)
+    const postDocRef = doc(db, [...basePath, 'post', postId].join('/'))
     // const postDocRef = doc(
     //   db,
     //   'Organizes',
@@ -108,7 +108,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
     });
 
     // ใช้ collection(db, ...) แทน ไม่ใช้ collection(postDocRef, ...)
-    const commentCollectionRef = collection(db, ...basePath, 'post', postId, 'comment')
+    const commentCollectionRef = collection(db, [...basePath, 'post', postId, 'comment'].join('/'))
     // const commentCollectionRef = collection(
     //   db,
     //   'Organizes',
@@ -146,12 +146,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
         // subscribe replies realtime
         const replyRef = collection(
           db,
-          ...basePath,
-          'post',
-          postId,
-          'comment',
-          commentId,
-          'replyComment'
+          [...basePath, 'post', postId, 'comment', commentId, 'replyComment'].join('/')
         )
         // const replyRef = collection(
         //   db,
@@ -235,6 +230,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
 
 // Like Toggle function
 export async function likeComment(
+  organizeId: string,
   postId: string,
   commentId: string,
   isReply: boolean,

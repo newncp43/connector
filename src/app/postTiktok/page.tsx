@@ -1,5 +1,5 @@
 'use client';
-import Post from '@/components/Post'
+import Post from '@/app/postTiktok/components/Post'
 import React, { Suspense } from 'react';
 export default function Home() {
   

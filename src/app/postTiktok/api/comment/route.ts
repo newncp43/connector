@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/firebase';
+import { db } from '@/app/postTiktok/lib/firebase'; // Adjust the import path as necessary
 import { collection, doc, setDoc, Timestamp, CollectionReference, DocumentData } from 'firebase/firestore';
 
 export async function POST(req: NextRequest) {

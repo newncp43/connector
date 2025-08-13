@@ -2,9 +2,9 @@
 import { Timestamp } from 'firebase/firestore'; 
 import { useEffect, useRef, useState } from 'react'
 import { Heart, Bookmark } from 'lucide-react'
-import { usePost } from '@/hooks/usePost'
+import { usePost } from '@/app/postTiktok/hooks/usePost' // Assuming this is the correct path for your custom hook
 import { useSearchParams } from 'next/navigation'
-import { TikTokComment } from '@/types/tiktok'
+import { TikTokComment } from '../types/tiktok' // Assuming this is the correct path for your TikTokComment type
 
 const DEFAULT_CHAT_ID = '123456'
 
