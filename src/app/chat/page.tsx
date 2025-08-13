@@ -1,17 +1,10 @@
-'use client'
-import React, { Suspense } from 'react';
+// import Image from "next/image";
+import ChatPage from "../chat/tiktok/components/Chat";
 
-import Chat from '@/components/Chat'
-
-const ChatPage = () => {
-
-
+export default function Home() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-        <Chat/>
-    </Suspense>
-
+    <>
+      <ChatPage />
+    </>
   );
-};
-
-export default ChatPage;
+}

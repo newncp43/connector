@@ -1,8 +1,8 @@
 // src/hooks/useSendMessage.ts
 
 import { useState } from 'react';
-import { sendMessageToApi, sendMessageImageToApi } from '@/services/chatService';
-import { SendMessagePayload } from '@/types/chat';
+import { sendMessageToApi, sendMessageImageToApi } from '@/app/chat/tiktok/services/chatService';
+import { SendMessagePayload } from '@/app/chat/tiktok/types/chat';
 
 // interface Error {
 //     message: string

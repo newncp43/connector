@@ -1,7 +1,7 @@
 // src/services/chatService.ts
 import { customAlphabet } from 'nanoid';
 
-import { SendMessagePayload, SendMessageResponse } from '@/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
+import { SendMessagePayload, SendMessageResponse } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
 
 const NEXT_PUBLIC_SANDBOX_BASEURL_API = process.env.NEXT_PUBLIC_SANDBOX_BASEURL_API
 const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES

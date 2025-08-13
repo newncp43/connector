@@ -5,13 +5,13 @@ import React, { useState, useRef, ChangeEvent, MouseEvent, useEffect } from 'rea
 import { Paperclip, Send } from 'lucide-react'; // Icon สำหรับ Paperclip และ Send
 import Image from 'next/image';
 import { EllipsisHorizontalIcon, TrashIcon, PlusCircleIcon } from '@heroicons/react/24/solid'; // Icon 3 จุดแนวนอน
-import ImagePreviewUploaderModal from '@/components/ImagePreviewUploaderModal'; // Component สำหรับ Modal Preview รูปภาพ
-import { useSendMessage } from '@/hooks/useSendMessage';
+import ImagePreviewUploaderModal from '@/app/chat/tiktok/components/ImagePreviewUploaderModal'; // Component สำหรับ Modal Preview รูปภาพ
+import { useSendMessage } from '@/app/chat/tiktok/hooks/useSendMessage';
 
 import { useSearchParams } from 'next/navigation';
-import { SendMessagePayload, TextMessage, ImageMessage } from '@/types/chat';
+import { SendMessagePayload, TextMessage, ImageMessage } from '@/app/chat/tiktok/types/chat';
 // import { useChatMessages } from '@/hooks/useChatMessages';
-import { useChatContext } from '@/context/ChatContext';
+import { useChatContext } from '@/app/chat/tiktok/context/ChatContext';
 
 // กำหนดค่าคงที่สำหรับความสูงของช่องพิมพ์
 const MIN_HEIGHT = 100;  // ความสูงขั้นต่ำของช่องพิมพ์ (หน่วยเป็น pixels)

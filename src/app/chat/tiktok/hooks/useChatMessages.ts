@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
-import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/types/chat';
+import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/tiktok/services/firestore';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/app/chat/tiktok/types/chat';
 import { redirect } from 'next/navigation';
 
 const MESSAGES_PER_PAGE = 50;
@@ -80,7 +80,7 @@ export const useChatMessages = (chatId: string) => {
         const user = await getUser(chatId);
 
         console.log('user', user)
-        if (!user) redirect('/404'); 
+        if (!user) redirect('/chat/404'); 
         setUserData(user);
       }
     };

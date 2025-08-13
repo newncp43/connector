@@ -1,8 +1,8 @@
 // src/context/ChatContext.tsx
 
 import React, { createContext, useContext, ReactNode } from 'react';
-import { useChatMessages } from '@/hooks/useChatMessages';
-import { Message, UserData } from '@/types/chat';
+import { useChatMessages } from '@/app/chat/tiktok/hooks/useChatMessages';
+import { Message, UserData } from '@/app/chat/tiktok/types/chat';
 
 
 interface ChatContextType {
