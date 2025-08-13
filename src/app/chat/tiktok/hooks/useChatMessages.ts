@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
-import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/types/chat';
+import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/tiktok/services/firestore';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/app/chat/tiktok/types/chat';
 import { redirect } from 'next/navigation';
 
 const MESSAGES_PER_PAGE = 50;

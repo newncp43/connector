@@ -3,10 +3,10 @@
 "use client";
 
 import React from 'react';
-import ChatBubble from '@/components/ChatBubble';
-import ChatInput from '@/components/ChatInput';
+import ChatBubble from '@/app/chat/tiktok/components/ChatBubble';
+import ChatInput from '@/app/chat/tiktok/components/ChatInput';
 import { useSearchParams } from 'next/navigation';
-import { ChatProvider } from '@/context/ChatContext';
+import { ChatProvider } from '@/app/chat/tiktok/context/ChatContext';
 import { useRouter } from 'next/navigation';
 
 const DEFAULT_CHAT_ID = '';

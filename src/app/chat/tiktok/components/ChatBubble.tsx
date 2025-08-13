@@ -1,12 +1,12 @@
 "use client";
 import React, { useState, useRef, useEffect } from 'react';
-import { useChatMessages } from '@/hooks/useChatMessages'
+import { useChatMessages } from '@/app/chat/tiktok/hooks/useChatMessages'
 import Image from "next/image";
 import { useSearchParams } from 'next/navigation';
 import { ArrowDownCircleIcon, XIcon } from 'lucide-react';
-import ImagePreviewModal from '@/components/ImagePreviewModal';
-import { useChatContext } from '@/context/ChatContext'; 
-import { getChatList } from '@/services/firestore'
+import ImagePreviewModal from '@/app/chat/tiktok/components/ImagePreviewModal';
+import { useChatContext } from '@/app/chat/tiktok/context/ChatContext'; 
+import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
 const DEFAULT_CHAT_ID = 'customer_chat_1';
 

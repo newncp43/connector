@@ -15,8 +15,8 @@ import {
   QueryDocumentSnapshot,
   onSnapshot
 } from 'firebase/firestore';
-import { db } from '@/lib/firebase'; // สมมติว่ามีการตั้งค่า db ไว้ที่นี่
-import { UserData } from '@/types/chat'
+import { db } from '@/app/chat/tiktok/lib/firebase'; // สมมติว่ามีการตั้งค่า db ไว้ที่นี่
+import { UserData } from '@/app/chat/tiktok/types/chat'
 
 export interface FirestoreDialogueData {
   sender: string;

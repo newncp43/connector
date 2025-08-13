@@ -1,14 +1,14 @@
 'use client'
 import React, { Suspense } from 'react';
 
-import Chat from '@/components/Chat'
+// import Chat from '@/app/chat/tiktok/components/Chat'
 
 const ChatPage = () => {
 
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-        <Chat/>
+        {/* <Chat/> */}
     </Suspense>
 
   );
