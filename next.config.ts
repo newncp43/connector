@@ -1,15 +1,25 @@
-import type { NextConfig } from "next";
+// import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
+// const nextConfig: NextConfig = {
+//   async rewrites() {
+//     return [
+//       {
+//         source: '/api/tiktok-comment',
+//         destination: 'https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/0DEV0rgRAndDConnectX/comment',
+//       },
+//     ];
+//   },
+// };
+
+// export default nextConfig;
+module.exports = {
+  async rewrites() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'firebasestorage.googleapis.com',
-        port: '',
-        pathname: '**',
+        source: '/api/tiktok-comment',
+        destination: 'https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/0DEV0rgRAndDConnectX/comment',
       },
-    ],
+    ];
   },
   async headers() {
     return [
@@ -26,4 +36,3 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
