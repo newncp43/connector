@@ -1,10 +1,11 @@
-// import Image from "next/image";
-import ChatPage from "./chat/page";
-
+'use client';
+import Post from '@/components/Post'
+import React, { Suspense } from 'react';
 export default function Home() {
+  
   return (
-    <>
-      <ChatPage />
-    </>
-  );
+    <Suspense fallback={<div>Loading...</div>}>
+        <Post/>
+    </Suspense>
+  )
 }
