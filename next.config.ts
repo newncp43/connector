@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
     remotePatterns: [
       {
@@ -11,6 +10,19 @@ const nextConfig: NextConfig = {
         pathname: '**',
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*", // ทุกหน้า
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self' https://dohomecrm--uat.sandbox.lightning.force.com https://*.force.com;"
+          }
+        ]
+      }
+    ];
   },
 };
 

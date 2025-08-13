@@ -1,11 +1,16 @@
-import React from 'react';
+'use client'
+import React, { Suspense } from 'react';
+
 import Chat from '@/components/Chat'
 
 const ChatPage = () => {
 
 
   return (
-    <Chat/>
+    <Suspense fallback={<div>Loading...</div>}>
+        <Chat/>
+    </Suspense>
+
   );
 };
 

@@ -459,7 +459,7 @@ const ChatInput = () => {
                   onClick={handleButtonClick} 
                   className="p-2 rounded-full  transition-colors"
                 >
-                  <Paperclip className="text-gray-500  hover:text-[#006CFD]" size={20} />
+                  <Paperclip className="text-gray-500  hover:text-[#000000]" size={20} />
                 </button>
               </>
             )}
@@ -469,8 +469,8 @@ const ChatInput = () => {
               onClick={handleSend} // เมื่อคลิก จะส่งข้อความ
               disabled={isLoading}
               className={`
-                p-3 bg-[#006CFD] rounded-full flex items-center justify-center 
-                ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600 cursor-pointer'}
+                p-3 bg-[#000000] rounded-full flex items-center justify-center 
+                ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-black/5 cursor-pointer'}
                 transition-colors
               `}
               aria-label="Send message"

@@ -4,6 +4,7 @@ import React, { createContext, useContext, ReactNode } from 'react';
 import { useChatMessages } from '@/hooks/useChatMessages';
 import { Message, UserData } from '@/types/chat';
 
+
 interface ChatContextType {
   messages: Message[];
   loading: boolean;
@@ -20,6 +21,7 @@ const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
 export const ChatProvider = ({ children, chatId }: { children: ReactNode; chatId: string }) => {
   const chatState = useChatMessages(chatId);
+
 
   return (
     <ChatContext.Provider value={chatState}>
