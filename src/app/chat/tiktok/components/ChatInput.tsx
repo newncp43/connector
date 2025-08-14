@@ -27,7 +27,7 @@ const ChatInput = () => {
   const chatIdFromUrl = searchParams.get('tiktokId'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
   const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
   const orgIdFromUrl = searchParams.get('orgId');
-  const channelIdFromUrl = searchParams.get('channelId');
+  const pageIdFromUrl = searchParams.get('pageId');
   const uiFromUrl = searchParams.get('ui');
   const userIdFromUrl = searchParams.get('userId');
   const userNameFromUrl = searchParams.get('userName');
@@ -36,7 +36,7 @@ const ChatInput = () => {
   const chatProps = {
     chatId: currentChatId,
     orgId: orgIdFromUrl,
-    channelId: channelIdFromUrl,
+    pageId: pageIdFromUrl,
     ui: uiFromUrl,
     userId: userIdFromUrl,
     userName: userNameFromUrl,
@@ -166,7 +166,7 @@ const ChatInput = () => {
               text: ""
             },
             chatId: currentChatId,
-            channelId: ""
+            pageId: ""
           };
           
           try {
@@ -203,7 +203,7 @@ const ChatInput = () => {
           type: "TEXT",
           messages: { text: inputValue.trim() },
           chatId: currentChatId,
-          channelId: ""
+          pageId: ""
         };
 
         try {

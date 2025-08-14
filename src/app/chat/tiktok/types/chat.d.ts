@@ -88,7 +88,7 @@ export interface SendMessagePayload {
   messages: {
     text: string
   }
-  channelId: string
+  pageId: string
   file? : File,
   chatId: string
 }
@@ -113,7 +113,7 @@ export interface UserData {
 export interface ChatProps {
     chatId: string,
     orgId: string,
-    channelId: string,
+    pageId: string,
     ui: string,
     userId: string,
     userName: string,

@@ -17,7 +17,7 @@ const Chat = () => {
   const searchParams = useSearchParams();
   const chatIdFromUrl = searchParams.get('tiktokId');
   const orgIdFromUrl = searchParams.get('orgId');
-  const channelIdFromUrl = searchParams.get('channelId');
+  const pageIdFromUrl = searchParams.get('pageId');
   const uiFromUrl = searchParams.get('ui');
   const userIdFromUrl = searchParams.get('userId');
   const userNameFromUrl = searchParams.get('userName');
@@ -31,7 +31,7 @@ const Chat = () => {
   const chatProps = {
     chatId: currentChatId,
     orgId: orgIdFromUrl,
-    channelId: channelIdFromUrl,
+    pageId: pageIdFromUrl,
     ui: uiFromUrl,
     userId: userIdFromUrl,
     userName: userNameFromUrl,

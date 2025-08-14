@@ -39,9 +39,9 @@ const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 
 
 
-export const getUser = async (chatId: string, orgId: string, channelId: string): Promise<UserData | null> => {
+export const getUser = async (chatId: string, orgId: string, pageId: string): Promise<UserData | null> => {
   try {
-    const CHAT_BASE_PATH = `Organizes/${orgId}/connector/tiktok/channel/${channelId}/chat`;
+    const CHAT_BASE_PATH = `Organizes/${orgId}/connector/tiktok/channel/${pageId}/chat`;
     // ใช้ doc() เพื่อสร้าง Reference ไปยัง Document ของ Chat
     const chatDocRef = doc(db, CHAT_BASE_PATH, chatId);
 
@@ -63,8 +63,8 @@ export const getUser = async (chatId: string, orgId: string, channelId: string):
 };
 
 
-export const getDialoguesCollectionRef = (chatId: string, orgId: string, channelId: string): CollectionReference<DocumentData> => {
-  const messagesCollectionPath = `Organizes/${orgId}/connector/tiktok/channel/${channelId}/chat/${chatId}/dialogue`;
+export const getDialoguesCollectionRef = (chatId: string, orgId: string, pageId: string): CollectionReference<DocumentData> => {
+  const messagesCollectionPath = `Organizes/${orgId}/connector/tiktok/channel/${pageId}/chat/${chatId}/dialogue`;
 
   return collection(db, messagesCollectionPath);
 };
@@ -74,11 +74,11 @@ export const getDialoguesCollectionRef = (chatId: string, orgId: string, channel
 export const getPaginatedDialoguesQuery = (
   chatId: string,
   orgId: string,
-  channelId: string,
+  pageId: string,
   count: number,
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
-  const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, channelId);
+  const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, pageId);
 
   let dialoguesQuery = query(dialoguesCollectionRef, orderBy('timestamp', 'desc'), limit(count));
   if (lastVisibleDoc) {
