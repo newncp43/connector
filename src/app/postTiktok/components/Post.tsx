@@ -22,9 +22,10 @@ const getColorByName = (name: string) => {
 
 export default function Post() {
   const searchParams = useSearchParams()
-  const pageIdFromUrl = searchParams.get('postId')
+  const pageIdFromUrl = searchParams.get('tiktokPostId')
   const targetCommentId = searchParams.get('commentId') || '';
-  const organizeId = searchParams.get('organizeId') || '';
+  const orgId = searchParams.get('orgId') || '';
+  const pageId = searchParams.get('pageId');
   const currentPageId = pageIdFromUrl || DEFAULT_CHAT_ID
   const { comments: fetchedComments, video } = usePost(currentPageId, targetCommentId)
 
@@ -84,7 +85,7 @@ export default function Post() {
     if (!replyText.trim()) return
 
     const payload = {
-      channelId: process.env.NEXT_PUBLIC_CHANNEL || '',
+      channelId: pageId,
       postId: video?.id ?? '',
       commentId: parentId,
       message: replyText.trim(),
@@ -94,7 +95,7 @@ export default function Post() {
 
     try {
       const res = await fetch(
-        `https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/${organizeId}/comment`,
+        `https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/${orgId}/comment`,
         {
           method: 'POST',
           headers: {
@@ -197,7 +198,7 @@ export default function Post() {
     }, 50)
 
     const payload = {
-      channelId: process.env.NEXT_PUBLIC_CHANNEL || '',
+      channelId: pageId,
       postId: video?.id || '',
       message: newComment.trim(),
       agentName: video?.from.name ?? '',
@@ -205,7 +206,7 @@ export default function Post() {
     }
 
     try {
-      const res = await fetch(`https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/${organizeId}/comment`, {
+      const res = await fetch(`https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/${orgId}/comment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

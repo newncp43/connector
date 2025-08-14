@@ -56,33 +56,34 @@ export interface VideoType {
 }
 
 // ฟังก์ชันสร้าง path ของ org
-const getOrgPath = (organizeId: string) => [
+const getOrgPath = (orgId: string, pageId: string) => [
   'Organizes',
-  organizeId,
+  orgId,
   'connector',
   'tiktokAccount',
   'channel',
-  process.env.NEXT_PUBLIC_CHANNEL || ''
+  pageId
 ]
 
-export function usePost(postId: string | undefined, targetCommentId?: string) {
+export function usePost(tiktokPostId: string | undefined, targetCommentId?: string) {
   const searchParams = useSearchParams()
-  const organizeId = searchParams.get('organizeId') || '';
+  const orgId = searchParams.get('orgId') || '';
+  const pageId = searchParams.get('pageId') || '';
   const [comments, setComments] = useState<TikTokComment[]>([]);
   const [video, setVideo] = useState<VideoType | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!postId || !organizeId) {
+    if (!tiktokPostId || !orgId) {
       setLoading(false);
-      setError('Post ID and organizeId is required.');
+      setError('Post ID and orgId is required.');
       return;
     }
 
     // Document reference for the post
-    const basePath = getOrgPath(organizeId)
-    const postDocRef = doc(db, [...basePath, 'post', postId].join('/'))
+    const basePath = getOrgPath(orgId, pageId)
+    const postDocRef = doc(db, [...basePath, 'post', tiktokPostId].join('/'))
     // const postDocRef = doc(
     //   db,
     //   'Organizes',
@@ -92,7 +93,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
     //   'channel',
     //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
     //   'post',
-    //   postId
+    //   tiktokPostId
     // );
 
     // โหลด video data
@@ -108,7 +109,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
     });
 
     // ใช้ collection(db, ...) แทน ไม่ใช้ collection(postDocRef, ...)
-    const commentCollectionRef = collection(db, [...basePath, 'post', postId, 'comment'].join('/'))
+    const commentCollectionRef = collection(db, [...basePath, 'post', tiktokPostId, 'comment'].join('/'))
     // const commentCollectionRef = collection(
     //   db,
     //   'Organizes',
@@ -118,7 +119,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
     //   'channel',
     //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
     //   'post',
-    //   postId,
+    //   tiktokPostId,
     //   'comment'
     // );
 
@@ -146,7 +147,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
         // subscribe replies realtime
         const replyRef = collection(
           db,
-          [...basePath, 'post', postId, 'comment', commentId, 'replyComment'].join('/')
+          [...basePath, 'post', tiktokPostId, 'comment', commentId, 'replyComment'].join('/')
         )
         // const replyRef = collection(
         //   db,
@@ -157,7 +158,7 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
         //   'channel',
         //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
         //   'post',
-        //   postId,
+        //   tiktokPostId,
         //   'comment',
         //   commentId,
         //   'replyComment'
@@ -223,23 +224,24 @@ export function usePost(postId: string | undefined, targetCommentId?: string) {
     return () => {
       unsubscribe();
     };
-  }, [postId, targetCommentId, organizeId]);
+  }, [tiktokPostId, targetCommentId, orgId]);
 
   return { comments, video, loading, error, setComments };
 }
 
 // Like Toggle function
 export async function likeComment(
-  organizeId: string,
-  postId: string,
+  orgId: string,
+  pageId: string,
+  tiktokPostId: string,
   commentId: string,
   isReply: boolean,
   replyId?: string,
   liked?: boolean
 ) {
-  let basePath = getOrgPath(organizeId).join('/') + `/post/${postId}/comment`
+  let basePath = getOrgPath(orgId, pageId).join('/') + `/post/${tiktokPostId}/comment`
 
-  // let basePath :string = `Organizes/0DEV0rgRAndDConnectX/connector/tiktokAccount/channel/-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a/post/${postId}/comment`;
+  // let basePath :string = `Organizes/0DEV0rgRAndDConnectX/connector/tiktokAccount/channel/-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a/post/${tiktokPostId}/comment`;
 
   if (isReply && replyId) {
     basePath += `/${commentId}/replyComment/${replyId}`;

@@ -7,9 +7,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const {
-      organizeId,
-      channelId,
-      postId,
+      orgId,
+      pageId,
+      tiktokPostId,
       commentId,
       text,
       from,
@@ -25,18 +25,7 @@ export async function POST(req: NextRequest) {
 
     const create_time = Math.floor(Date.now() / 1000);
     const createdDate = Timestamp.fromDate(new Date(create_time * 1000));
-
-    // const basePath = [
-    //   'Organizes',
-    //   organizeId,
-    //   'connector',
-    //   'tiktokAccount',
-    //   'channel',
-    //   channelId,
-    //   'post',
-    //   postId
-    // ];
-    const path = `Organizes/${organizeId}/connector/tiktokAccount/channel/${channelId}/post/${postId}/`;
+    const path = `Organizes/${orgId}/connector/tiktokAccount/channel/${pageId}/post/${tiktokPostId}/`;
 
     const commentData = {
       id: commentId,
