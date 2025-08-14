@@ -9,7 +9,7 @@ const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 export const sendMessageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
   try {
     if (typeof NEXT_PUBLIC_CHANNEL === 'string') {
-        message.channelId = NEXT_PUBLIC_CHANNEL;
+        message.pageId = NEXT_PUBLIC_CHANNEL;
     }
     const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/sendMessage`, {
       method: 'POST',
@@ -45,16 +45,16 @@ export const sendMessageImageToApi = async (message: SendMessagePayload, chatPro
     }
     formData.append('chatId', message.chatId);
     const obj = {
-        channelId: NEXT_PUBLIC_CHANNEL,
+        pageId: NEXT_PUBLIC_CHANNEL,
         agent: {}
     }
     formData.append('from', JSON.stringify(obj));
     formData.append('dialogId', genNanoId());
     if (typeof NEXT_PUBLIC_CHANNEL === 'string') {
-        formData.append('channelId', NEXT_PUBLIC_CHANNEL);
+        formData.append('pageId', NEXT_PUBLIC_CHANNEL);
     }
     console.log('formData', formData)
-    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/${chatProps.channelId}/attachAndSendFile`, {
+    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/${chatProps.pageId}/attachAndSendFile`, {
       method: 'POST',
       body: formData,
     });

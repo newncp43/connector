@@ -79,7 +79,7 @@ export const useChatMessages = (chatProps: ChatProps) => {
   useEffect(() => {
     const getUserData = async () => {
       if (chatProps.chatId) {
-        const user = await getUser(chatProps.chatId, chatProps.orgId, chatProps.channelId);
+        const user = await getUser(chatProps.chatId, chatProps.orgId, chatProps.pageId);
 
         console.log('user', user)
         if (!user) redirect('/chat/404'); 
@@ -88,7 +88,7 @@ export const useChatMessages = (chatProps: ChatProps) => {
     };
     
     getUserData();
-  }, [chatProps.chatId, chatProps.orgId, chatProps.channelId]);
+  }, [chatProps.chatId, chatProps.orgId, chatProps.pageId]);
 
   const sortMessagesByTimestampAscending = (messages: Message[]) => {
     // ใช้ .sort() method เพื่อเรียงลำดับ array
@@ -108,7 +108,7 @@ export const useChatMessages = (chatProps: ChatProps) => {
     if (!hasMore || loading) return;
     setLoading(true);
 
-    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.channelId, MESSAGES_PER_PAGE, lastVisibleDoc);
+    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.pageId, MESSAGES_PER_PAGE, lastVisibleDoc);
 
     const unsubscribe = onSnapshot(
       q,
@@ -152,7 +152,7 @@ export const useChatMessages = (chatProps: ChatProps) => {
     setHasMore(true);
     setLoading(true);
 
-    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.channelId, MESSAGES_PER_PAGE, null);
+    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.pageId, MESSAGES_PER_PAGE, null);
 
     const unsubscribe = onSnapshot(
       q,
