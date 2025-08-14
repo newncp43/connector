@@ -1,38 +1,44 @@
-// import type { NextConfig } from 'next';
+import type { NextConfig } from 'next';
 
-// const nextConfig: NextConfig = {
-//   async rewrites() {
-//     return [
-//       {
-//         source: '/api/tiktok-comment',
-//         destination: 'https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/0DEV0rgRAndDConnectX/comment',
-//       },
-//     ];
-//   },
-// };
-
-// export default nextConfig;
-module.exports = {
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'firebasestorage.googleapis.com',
+        port: '',
+        pathname: '**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'p16-sign-sg.tiktokcdn.com',
+        port: '',
+        pathname: '/**',
+      },
+    ],
+  },
   async rewrites() {
     return [
       {
         source: '/api/tiktok-comment',
-        destination: 'https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/0DEV0rgRAndDConnectX/comment',
+        destination:
+          'https://connect-x-stable.connect-x.tech/connectx/api/tiktokaccountconnector/:orgId/comment',
       },
     ];
   },
   async headers() {
     return [
       {
-        source: "/:path*", // ทุกหน้า
+        source: '/:path*', // ทุกหน้า
         headers: [
           {
-            key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' https://dohomecrm--uat.sandbox.lightning.force.com https://*.force.com;"
-          }
-        ]
-      }
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self' https://dohomecrm--uat.sandbox.lightning.force.com https://*.force.com;",
+          },
+        ],
+      },
     ];
   },
 };
 
+export default nextConfig;

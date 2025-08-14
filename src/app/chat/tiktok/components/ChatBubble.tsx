@@ -1,21 +1,21 @@
 "use client";
 import React, { useState, useRef, useEffect } from 'react';
-import { useChatMessages } from '@/app/chat/tiktok/hooks/useChatMessages'
+// import { useChatMessages } from '@/app/chat/tiktok/hooks/useChatMessages'
 import Image from "next/image";
 import { useSearchParams } from 'next/navigation';
-import { ArrowDownCircleIcon, XIcon } from 'lucide-react';
+// import { ArrowDownCircleIcon, XIcon } from 'lucide-react';
 import ImagePreviewModal from '@/app/chat/tiktok/components/ImagePreviewModal';
 import { useChatContext } from '@/app/chat/tiktok/context/ChatContext'; 
-import { getChatList } from '@/app/chat/tiktok/services/firestore'
+// import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
 const DEFAULT_CHAT_ID = 'customer_chat_1';
 
 const ChatBubble = () => {
   const searchParams = useSearchParams(); // ดึง Query Parameters จาก URL
-  const chatIdFromUrl = searchParams.get('id'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
-  const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
+  const chatIdFromUrl = searchParams.get('tiktokId'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
+  // const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
   const chatContainerRef = useRef<HTMLDivElement>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  // const messagesEndRef = useRef<HTMLDivElement>(null);
   const previousScrollHeight = useRef(0);
   const isUserScrollingUp = useRef<boolean>(false);
   const [showPreview, setShowPreview] = useState<boolean>(false);

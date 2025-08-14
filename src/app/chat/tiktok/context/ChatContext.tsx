@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, ReactNode } from 'react';
 import { useChatMessages } from '@/app/chat/tiktok/hooks/useChatMessages';
-import { Message, UserData } from '@/app/chat/tiktok/types/chat';
+import { Message, UserData, ChatProps } from '@/app/chat/tiktok/types/chat';
 
 
 interface ChatContextType {
@@ -17,10 +17,15 @@ interface ChatContextType {
   updateOptimisticMessageId: (tempId: string, firestoreId: string, img_url: string) => void;
 }
 
+
+interface ChatProviderProps extends ChatProps {
+  children: React.ReactNode;
+}
+
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
-export const ChatProvider = ({ children, chatId }: { children: ReactNode; chatId: string }) => {
-  const chatState = useChatMessages(chatId);
+export const ChatProvider = ({ children, ...chatProps }: ChatProviderProps) => {
+  const chatState = useChatMessages(chatProps);
 
 
   return (

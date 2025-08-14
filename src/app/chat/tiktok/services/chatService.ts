@@ -1,17 +1,17 @@
 // src/services/chatService.ts
 import { customAlphabet } from 'nanoid';
 
-import { SendMessagePayload, SendMessageResponse } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
+import { SendMessagePayload, SendMessageResponse, ChatProps } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
 
 const NEXT_PUBLIC_SANDBOX_BASEURL_API = process.env.NEXT_PUBLIC_SANDBOX_BASEURL_API
 const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
 const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
-export const sendMessageToApi = async (message: SendMessagePayload): Promise<SendMessageResponse> => {
+export const sendMessageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
   try {
     if (typeof NEXT_PUBLIC_CHANNEL === 'string') {
         message.channelId = NEXT_PUBLIC_CHANNEL;
     }
-    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${NEXT_PUBLIC_ORGANIZES}/sendMessage`, {
+    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/sendMessage`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -37,7 +37,7 @@ export const sendMessageToApi = async (message: SendMessagePayload): Promise<Sen
   }
 };
 
-export const sendMessageImageToApi = async (message: SendMessagePayload): Promise<SendMessageResponse> => {
+export const sendMessageImageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
   try {
     const formData = new FormData();
     if (message.file) {
@@ -54,7 +54,7 @@ export const sendMessageImageToApi = async (message: SendMessagePayload): Promis
         formData.append('channelId', NEXT_PUBLIC_CHANNEL);
     }
     console.log('formData', formData)
-    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${NEXT_PUBLIC_ORGANIZES}/${NEXT_PUBLIC_CHANNEL}/attachAndSendFile`, {
+    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/${chatProps.channelId}/attachAndSendFile`, {
       method: 'POST',
       body: formData,
     });
