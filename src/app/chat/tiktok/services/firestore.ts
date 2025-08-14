@@ -16,7 +16,7 @@ import {
   onSnapshot
 } from 'firebase/firestore';
 import { db } from '@/app/chat/tiktok/lib/firebase'; // สมมติว่ามีการตั้งค่า db ไว้ที่นี่
-import { UserData } from '@/app/chat/tiktok/types/chat'
+import { UserData, ChatProps } from '@/app/chat/tiktok/types/chat'
 
 export interface FirestoreDialogueData {
   sender: string;
@@ -39,12 +39,12 @@ const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 
 
 
-export const getUser = async (chatId: string): Promise<UserData | null> => {
+export const getUser = async (chatId: string, orgId: string, channelId: string): Promise<UserData | null> => {
   try {
-    const CHAT_BASE_PATH = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat`;
+    const CHAT_BASE_PATH = `Organizes/${orgId}/connector/tiktok/channel/${channelId}/chat`;
     // ใช้ doc() เพื่อสร้าง Reference ไปยัง Document ของ Chat
     const chatDocRef = doc(db, CHAT_BASE_PATH, chatId);
-    
+
     // ใช้ getDoc() เพื่อดึง DocumentSnapshot มา
     const chatDocSnap: DocumentSnapshot<DocumentData> = await getDoc(chatDocRef);
     
@@ -63,9 +63,9 @@ export const getUser = async (chatId: string): Promise<UserData | null> => {
 };
 
 
-export const getDialoguesCollectionRef = (chatId: string): CollectionReference<DocumentData> => {
-  const messagesCollectionPath = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat/${chatId}/dialogue`;
-  
+export const getDialoguesCollectionRef = (chatId: string, orgId: string, channelId: string): CollectionReference<DocumentData> => {
+  const messagesCollectionPath = `Organizes/${orgId}/connector/tiktok/channel/${channelId}/chat/${chatId}/dialogue`;
+
   return collection(db, messagesCollectionPath);
 };
 
@@ -73,11 +73,13 @@ export const getDialoguesCollectionRef = (chatId: string): CollectionReference<D
 
 export const getPaginatedDialoguesQuery = (
   chatId: string,
+  orgId: string,
+  channelId: string,
   count: number,
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
-  const dialoguesCollectionRef = getDialoguesCollectionRef(chatId);
-  
+  const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, channelId);
+
   let dialoguesQuery = query(dialoguesCollectionRef, orderBy('timestamp', 'desc'), limit(count));
   if (lastVisibleDoc) {
     dialoguesQuery = query(dialoguesQuery, startAfter(lastVisibleDoc));
@@ -86,41 +88,41 @@ export const getPaginatedDialoguesQuery = (
   return dialoguesQuery;
 };
 
-export const getChatList = (): CollectionReference<DocumentData> => {
-  const messagesCollectionPath = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat`;
-  const q = collection(db, messagesCollectionPath);
+// export const getChatList = (): CollectionReference<DocumentData> => {
+//   const messagesCollectionPath = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat`;
+//   const q = collection(db, messagesCollectionPath);
 
-  // You can still use onSnapshot for logging, but the function's return value should be the collection reference itself.
-  onSnapshot(
-    q,
-    (snapshot) => {
-      console.log("Snapshot received:", snapshot);
-      snapshot.forEach((doc) => {
-        console.log("Document data:", doc.data());
-      });
-    }
-  );
+//   // You can still use onSnapshot for logging, but the function's return value should be the collection reference itself.
+//   onSnapshot(
+//     q,
+//     (snapshot) => {
+//       console.log("Snapshot received:", snapshot);
+//       snapshot.forEach((doc) => {
+//         console.log("Document data:", doc.data());
+//       });
+//     }
+//   );
 
-  // Correctly return the CollectionReference object.
-  return q as CollectionReference<DocumentData>;
-};
+//   // Correctly return the CollectionReference object.
+//   return q as CollectionReference<DocumentData>;
+// };
 
 // Assuming you have a separate function for the listener if needed.
 // This function would correctly return the unsubscribe function.
-export const setupChatListListener = (): () => void => {
-  const messagesCollectionPath = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat`;
-  const q = collection(db, messagesCollectionPath);
+// export const setupChatListListener = (): () => void => {
+//   const messagesCollectionPath = `Organizes/${NEXT_PUBLIC_ORGANIZES}/connector/tiktok/channel/${NEXT_PUBLIC_CHANNEL}/chat`;
+//   const q = collection(db, messagesCollectionPath);
 
-  const unsubscribe = onSnapshot(
-    q,
-    (snapshot) => {
-      console.log("Snapshot received:", snapshot);
-      snapshot.forEach((doc) => {
-        console.log("Document data:", doc.data());
-      });
-    }
-  );
+//   const unsubscribe = onSnapshot(
+//     q,
+//     (snapshot) => {
+//       console.log("Snapshot received:", snapshot);
+//       snapshot.forEach((doc) => {
+//         console.log("Document data:", doc.data());
+//       });
+//     }
+//   );
 
-  // Correctly return the unsubscribe function for the listener.
-  return unsubscribe;
-};
+//   // Correctly return the unsubscribe function for the listener.
+//   return unsubscribe;
+// };

@@ -109,3 +109,13 @@ export interface UserData {
   profileImage: string;
   // อื่นๆ
 }
+
+export interface ChatProps {
+    chatId: string,
+    orgId: string,
+    channelId: string,
+    ui: string,
+    userId: string,
+    userName: string,
+    disableChat: boolean
+};

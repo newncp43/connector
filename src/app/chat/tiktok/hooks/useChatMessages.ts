@@ -5,13 +5,15 @@ import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firest
 import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/tiktok/services/firestore';
 import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/app/chat/tiktok/types/chat';
 import { redirect } from 'next/navigation';
+import { ChatProps } from '@/app/chat/tiktok/types/chat'; // Import ChatProps type
 
 const MESSAGES_PER_PAGE = 50;
 
 const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
-  console.log('mapFirestoreDialogueToMessage doc', doc)
+  
   const data = doc.data() as FirestoreDialogueData;
-  const timestamp = new Date(data.timestamp * 1000);
+  console.log('mapFirestoreDialogueToMessage doc', data)
+  const timestamp = new Date(data.timestamp);
   
   switch (data.type) {
     case 'TEXT':
@@ -63,7 +65,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
 };
 
 
-export const useChatMessages = (chatId: string) => {
+export const useChatMessages = (chatProps: ChatProps) => {
   // const [messages, setMessages] = useState<Message[]>([]);
   const [firebaseMessages, setFirebaseMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -76,8 +78,8 @@ export const useChatMessages = (chatId: string) => {
   
   useEffect(() => {
     const getUserData = async () => {
-      if (chatId) {
-        const user = await getUser(chatId);
+      if (chatProps.chatId) {
+        const user = await getUser(chatProps.chatId, chatProps.orgId, chatProps.channelId);
 
         console.log('user', user)
         if (!user) redirect('/chat/404'); 
@@ -86,7 +88,7 @@ export const useChatMessages = (chatId: string) => {
     };
     
     getUserData();
-  }, [chatId]);
+  }, [chatProps.chatId, chatProps.orgId, chatProps.channelId]);
 
   const sortMessagesByTimestampAscending = (messages: Message[]) => {
     // ใช้ .sort() method เพื่อเรียงลำดับ array
@@ -106,7 +108,7 @@ export const useChatMessages = (chatId: string) => {
     if (!hasMore || loading) return;
     setLoading(true);
 
-    const q = getPaginatedDialoguesQuery(chatId, MESSAGES_PER_PAGE, lastVisibleDoc);
+    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.channelId, MESSAGES_PER_PAGE, lastVisibleDoc);
 
     const unsubscribe = onSnapshot(
       q,
@@ -135,11 +137,11 @@ export const useChatMessages = (chatId: string) => {
     );
 
     return () => unsubscribe();
-  }, [chatId, hasMore, lastVisibleDoc, loading]);
+  }, [chatProps.chatId, hasMore, lastVisibleDoc, loading]);
 
 
   useEffect(() => {
-    if (!chatId) {
+    if (!chatProps.chatId) {
       setLoading(false);
       setError('Chat ID is required.');
       return;
@@ -150,7 +152,7 @@ export const useChatMessages = (chatId: string) => {
     setHasMore(true);
     setLoading(true);
 
-    const q = getPaginatedDialoguesQuery(chatId, MESSAGES_PER_PAGE, null);
+    const q = getPaginatedDialoguesQuery(chatProps.chatId, chatProps.orgId, chatProps.channelId, MESSAGES_PER_PAGE, null);
 
     const unsubscribe = onSnapshot(
       q,
@@ -175,8 +177,12 @@ export const useChatMessages = (chatId: string) => {
                 if (change.type === 'added') {
                     // นี่คือข้อความใหม่ที่เพิ่งถูกเพิ่มเข้ามา
                     console.log('snapshot.docChanges() allMessages', allMessages)
+                    console.log('snapshot.docChanges() change.doc', change.doc.data())
+                    const changeData = change.doc.data();
+                    console.log('snapshot.docChanges() changeData', new Date(new Date(changeData.timestamp).getTime() * 1000))
                     const newMessage = mapFirestoreDialogueToMessage(change.doc);
-                    console.log('snapshot.docChanges() newMessage', newMessage)
+                    newMessage.timestamp = new Date(new Date(changeData.timestamp).getTime() * 1000);
+                    // console.log('snapshot.docChanges() newMessage', newMessage)
                     setFirebaseMessages(prevMessages => {
                         // ป้องกันการเพิ่มข้อความเดิมซ้ำ
                 
@@ -202,7 +208,7 @@ export const useChatMessages = (chatId: string) => {
     );
 
     return () => unsubscribe();
-  }, [chatId]);
+  }, [chatProps.chatId]);
 
   
 

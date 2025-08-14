@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '**',
       },
+      {
+        protocol: 'https',
+        hostname: 'p16-sign-sg.tiktokcdn.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
   async headers() {

@@ -12,6 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import { SendMessagePayload, TextMessage, ImageMessage } from '@/app/chat/tiktok/types/chat';
 // import { useChatMessages } from '@/hooks/useChatMessages';
 import { useChatContext } from '@/app/chat/tiktok/context/ChatContext';
+import { ChatProps } from '@/app/chat/tiktok/types/chat'; // Import ChatProps type
 
 // กำหนดค่าคงที่สำหรับความสูงของช่องพิมพ์
 const MIN_HEIGHT = 100;  // ความสูงขั้นต่ำของช่องพิมพ์ (หน่วยเป็น pixels)
@@ -23,8 +24,24 @@ const DEFAULT_CHAT_ID = 'customer_chat_1';
 const ChatInput = () => {
   //
   const searchParams = useSearchParams(); // ดึง Query Parameters จาก URL
-  const chatIdFromUrl = searchParams.get('id'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
+  const chatIdFromUrl = searchParams.get('tiktokId'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
   const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
+  const orgIdFromUrl = searchParams.get('orgId');
+  const channelIdFromUrl = searchParams.get('channelId');
+  const uiFromUrl = searchParams.get('ui');
+  const userIdFromUrl = searchParams.get('userId');
+  const userNameFromUrl = searchParams.get('userName');
+  const disableChatFromUrl = searchParams.get('disableChat');
+
+  const chatProps = {
+    chatId: currentChatId,
+    orgId: orgIdFromUrl,
+    channelId: channelIdFromUrl,
+    ui: uiFromUrl,
+    userId: userIdFromUrl,
+    userName: userNameFromUrl,
+    disableChat: disableChatFromUrl === "true"
+  } as ChatProps;
   // --- State และ Ref สำหรับจัดการ Component ---
   //
   const { updateOptimisticMessages, removeOptimisticMessage, updateOptimisticMessageId } = useChatContext();
@@ -118,119 +135,7 @@ const ChatInput = () => {
     fileInputRef.current?.click();
   };
 
-  const fileToBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = (event) => {
-        if (event.target && typeof event.target.result === 'string') {
-          resolve(event.target.result); // ส่ง Base64 string กลับไป
-        } else {
-          reject(new Error("Failed to read file as Base64."));
-        }
-      };
-
-      reader.onerror = (error) => {
-        reject(error);
-      };
-
-      // สั่งให้อ่านไฟล์เป็น Base64 (Data URL)
-      reader.readAsDataURL(file);
-    });
-  };
-
-  // --- Logic สำหรับการส่งข้อความ/ไฟล์ ---
-
-  // ฟังก์ชันสำหรับจัดการการส่งข้อความ/ไฟล์
-  // const handleSend = async () => {
-  //   try {
-  //     if (inputValue.trim() === '' && uploadedFiles.length === 0) return
-  //     else if (uploadedFiles.length > 0) {
-  //       setInputValue('');
-  //       // const imageBinary :string = await fileToBase64(uploadedFiles[0]);
-  //       const newMessage: SendMessagePayload = {
-  //         type: "IMAGE",
-  //         messages: {
-  //           text: ''
-  //         },
-  //         file: uploadedFiles[0],
-  //         channelId: "",
-  //         chatId: currentChatId
-  //       };
-
-  //       // --- เรียกใช้ฟังก์ชันจาก Custom Hook ---
-  //       await sendImageMessage(newMessage);
-  //       setUploadedFiles([])
-  //       // console.log('handleSend sendImageMessage', imageBinary)
-  //     } 
-  //     else if (inputValue.trim() !== '' && !isLoading && uploadedFiles.length === 0) { // ตรวจสอบว่าไม่ว่างและไม่ได้กำลังโหลดอยู่
-  //       // const optimisticMessage: Message = {
-  //       //   id: `temp-${Date.now()}`, // ID ของข้อความ (เช่น doc.id จาก Firestore)
-  //       //   sender: 'agent', // ผู้ส่งข้อความ, กำหนดให้เป็น 'user' หรือ 'admin' เท่านั้น
-  //       //   text: inputValue.trim(), // เนื้อหาของข้อความ
-  //       //   type: 'TEXT',
-  //       //   img_url: '',
-  //       //   title: '',
-  //       //   sold: 0,
-  //       //   price: 0,
-  //       //   real_price: 0,
-  //       //   order_id: '',
-  //       //   status: '',
-  //       //   items: 0,
-  //       //   readStatus: false,
-  //       //   product: {
-  //       //       id: '',
-  //       //       currency: '',
-  //       //       image: '',
-  //       //       name: '',
-  //       //       link: '',
-  //       //       price: ''
-  //       //   },
-  //       //   order: {
-  //       //     id: '',
-  //       //     currency: '',
-  //       //     image: '',
-  //       //     name: '',
-  //       //     link: '',
-  //       //     price: '',
-  //       //     status: '',
-  //       //     amount: 0,
-  //       //     product: {
-  //       //       id: '',
-  //       //       currency: '',
-  //       //       image: '',
-  //       //       name: '',
-  //       //       link: '',
-  //       //       price: ''
-  //       //     }
-  //       //   },
-  //       //   timestamp: new Date() // เวลาที่ส่งข้อความ (เป็นวัตถุ Date)
-  //       // }
-  //       // updateOptimisticMessages(optimisticMessage);
-
-  //       const newMessage: SendMessagePayload = {
-  //         type: "TEXT",
-  //         messages: {
-  //           text: inputValue
-  //         },
-  //         channelId: "",
-  //         chatId: currentChatId
-  //       };
-
-  //       // --- เรียกใช้ฟังก์ชันจาก Custom Hook ---
-  //       await sendMessage(newMessage);
-  //       setInputValue('');
-  //     }
-  //   } catch (e) {
-  //     console.log('handleSend', e)
-  //   }
-    
-  //   // Logic การส่งไฟล์ (ถ้ามีไฟล์)
-  //   // if (uploadedFile) {
-  //   //     console.log("Sending file:", uploadedFile.name);
-  //   //     // ... โค้ดสำหรับส่งไฟล์ไปที่ Firebase หรือ server
-  //   // }
-  // };
+  
   const handleSend = async () => {
     try {
       if (inputValue.trim() === '' && uploadedFiles.length === 0) return;
@@ -265,7 +170,7 @@ const ChatInput = () => {
           };
           
           try {
-            const sendResponese = await sendImageMessage(newMessage);
+            const sendResponese = await sendImageMessage(newMessage, chatProps);
             if (sendResponese && sendResponese.messages) {
               updateOptimisticMessageId(tempId, sendResponese.dialogId, sendResponese.messages.url)
             }
@@ -290,6 +195,7 @@ const ChatInput = () => {
           readStatus: false,
           isSending: true, // สถานะ Optimistic UI
         };
+        console.log('optimisticTextMessage', optimisticTextMessage)
         updateOptimisticMessages(optimisticTextMessage);
         setInputValue('');
         
@@ -301,7 +207,7 @@ const ChatInput = () => {
         };
 
         try {
-          await sendMessage(newMessage);
+          await sendMessage(newMessage, chatProps);
         } catch (e) {
           console.error("Failed to send text message:", e);
           removeOptimisticMessage(optimisticTextMessage.id);
