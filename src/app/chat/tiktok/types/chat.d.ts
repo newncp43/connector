@@ -88,7 +88,7 @@ export interface SendMessagePayload {
   messages: {
     text: string
   }
-  pageId: string
+  channelId: string
   file? : File,
   chatId: string
 }

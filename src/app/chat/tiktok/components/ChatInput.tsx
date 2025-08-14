@@ -166,7 +166,7 @@ const ChatInput = () => {
               text: ""
             },
             chatId: currentChatId,
-            pageId: ""
+            channelId: chatProps.pageId
           };
           
           try {
@@ -203,7 +203,7 @@ const ChatInput = () => {
           type: "TEXT",
           messages: { text: inputValue.trim() },
           chatId: currentChatId,
-          pageId: ""
+          channelId: chatProps.pageId
         };
 
         try {
