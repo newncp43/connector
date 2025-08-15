@@ -6,8 +6,6 @@ import { usePost } from '../hooks/usePost';
 import { useSearchParams } from 'next/navigation'
 import { TikTokComment } from '../types/tiktok';
 
-const DEFAULT_CHAT_ID = '123456'
-
 const getInitial = (name: string) => name.charAt(0).toUpperCase()
 
 const getColorByName = (name: string) => {
@@ -22,12 +20,11 @@ const getColorByName = (name: string) => {
 
 export default function Post() {
   const searchParams = useSearchParams()
-  const pageIdFromUrl = searchParams.get('tiktokPostId')
+  const tiktokPostId = searchParams.get('tiktokPostId') || '';
   const targetCommentId = searchParams.get('commentId') || '';
   const orgId = searchParams.get('orgId') || '';
   const pageId = searchParams.get('pageId');
-  const currentPageId = pageIdFromUrl || DEFAULT_CHAT_ID
-  const { comments: fetchedComments, video } = usePost(currentPageId, targetCommentId)
+  const { comments: fetchedComments, video } = usePost(tiktokPostId, targetCommentId)
 
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({})
   const [comments, setComments] = useState<TikTokComment[]>([])

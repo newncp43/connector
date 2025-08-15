@@ -84,17 +84,6 @@ export function usePost(tiktokPostId: string | undefined, targetCommentId?: stri
     // Document reference for the post
     const basePath = getOrgPath(orgId, pageId)
     const postDocRef = doc(db, [...basePath, 'post', tiktokPostId].join('/'))
-    // const postDocRef = doc(
-    //   db,
-    //   'Organizes',
-    //   '0DEV0rgRAndDConnectX',
-    //   'connector',
-    //   'tiktokAccount',
-    //   'channel',
-    //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
-    //   'post',
-    //   tiktokPostId
-    // );
 
     // โหลด video data
     getDoc(postDocRef).then((docSnap) => {
@@ -110,18 +99,6 @@ export function usePost(tiktokPostId: string | undefined, targetCommentId?: stri
 
     // ใช้ collection(db, ...) แทน ไม่ใช้ collection(postDocRef, ...)
     const commentCollectionRef = collection(db, [...basePath, 'post', tiktokPostId, 'comment'].join('/'))
-    // const commentCollectionRef = collection(
-    //   db,
-    //   'Organizes',
-    //   '0DEV0rgRAndDConnectX',
-    //   'connector',
-    //   'tiktokAccount',
-    //   'channel',
-    //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
-    //   'post',
-    //   tiktokPostId,
-    //   'comment'
-    // );
 
     const q = query(commentCollectionRef, orderBy('createdDate', 'desc'));
 
@@ -145,24 +122,7 @@ export function usePost(tiktokPostId: string | undefined, targetCommentId?: stri
         newTopLevelComments.push(comment);
 
         // subscribe replies realtime
-        const replyRef = collection(
-          db,
-          [...basePath, 'post', tiktokPostId, 'comment', commentId, 'replyComment'].join('/')
-        )
-        // const replyRef = collection(
-        //   db,
-        //   'Organizes',
-        //   '0DEV0rgRAndDConnectX',
-        //   'connector',
-        //   'tiktokAccount',
-        //   'channel',
-        //   '-0004Nb0IFzD3CuEpDoD173FyKk7LdPfH98a',
-        //   'post',
-        //   tiktokPostId,
-        //   'comment',
-        //   commentId,
-        //   'replyComment'
-        // );
+        const replyRef = collection(db,[...basePath, 'post', tiktokPostId, 'comment', commentId, 'replyComment'].join('/'))
 
         const replyQ = query(replyRef, orderBy('createdDate', 'asc'));
 
