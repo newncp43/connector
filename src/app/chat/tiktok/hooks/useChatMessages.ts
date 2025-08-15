@@ -179,9 +179,9 @@ export const useChatMessages = (chatProps: ChatProps) => {
                     console.log('snapshot.docChanges() allMessages', allMessages)
                     console.log('snapshot.docChanges() change.doc', change.doc.data())
                     const changeData = change.doc.data();
-                    console.log('snapshot.docChanges() changeData', new Date(new Date(changeData.timestamp).getTime() * 1000))
+                    console.log('snapshot.docChanges() changeData', new Date(changeData.timestamp));
                     const newMessage = mapFirestoreDialogueToMessage(change.doc);
-                    newMessage.timestamp = new Date(new Date(changeData.timestamp).getTime() * 1000);
+                    newMessage.timestamp = new Date(changeData.timestamp);
                     // console.log('snapshot.docChanges() newMessage', newMessage)
                     setFirebaseMessages(prevMessages => {
                         // ป้องกันการเพิ่มข้อความเดิมซ้ำ
