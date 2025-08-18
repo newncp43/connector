@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'sg-live.slatic.net',
+        port: '',
+        pathname: '/original/**',
+      },
     ],
   },
   async rewrites() {
