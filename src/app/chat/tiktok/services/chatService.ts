@@ -4,7 +4,7 @@ import { customAlphabet } from 'nanoid';
 import { SendMessagePayload, SendMessageResponse, ChatProps } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
 // import { channel } from 'node:diagnostics_channel';
 
-const NEXT_PUBLIC_SANDBOX_BASEURL_API = process.env.NEXT_PUBLIC_SANDBOX_BASEURL_API
+const NEXT_PUBLIC_BASEURL_API = process.env.NEXT_PUBLIC_BASEURL_API
 const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
 const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 export const sendMessageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
@@ -13,7 +13,7 @@ export const sendMessageToApi = async (message: SendMessagePayload, chatProps: C
         
     // }
     message.channelId = chatProps.pageId;
-    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/sendMessage`, {
+    const response = await fetch(`${NEXT_PUBLIC_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/sendMessage`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ export const sendMessageImageToApi = async (message: SendMessagePayload, chatPro
         
     // }
     console.log('formData', formData)
-    const response = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/${chatProps.pageId}/attachAndSendFile`, {
+    const response = await fetch(`${NEXT_PUBLIC_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/${chatProps.pageId}/attachAndSendFile`, {
       method: 'POST',
       body: formData,
     });

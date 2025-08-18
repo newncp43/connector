@@ -8,7 +8,7 @@ import { TikTokComment } from '../types/tiktok';
 
 const getInitial = (name: string) => name.charAt(0).toUpperCase()
 
-const NEXT_PUBLIC_SANDBOX_BASEURL_API = process.env.NEXT_PUBLIC_SANDBOX_BASEURL_API
+const NEXT_PUBLIC_BASEURL_API = process.env.NEXT_PUBLIC_BASEURL_API
 
 const getColorByName = (name: string) => {
   const colors = [
@@ -94,7 +94,7 @@ export default function Post() {
 
     try {
       const res = await fetch(
-        `${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokaccountconnector/${orgId}/comment`,
+        `${NEXT_PUBLIC_BASEURL_API}/connectx/api/tiktokaccountconnector/${orgId}/comment`,
         {
           method: 'POST',
           headers: {
@@ -205,7 +205,7 @@ export default function Post() {
     }
 
     try {
-      const res = await fetch(`${NEXT_PUBLIC_SANDBOX_BASEURL_API}/connectx/api/tiktokaccountconnector/${orgId}/comment`, {
+      const res = await fetch(`${NEXT_PUBLIC_BASEURL_API}/connectx/api/tiktokaccountconnector/${orgId}/comment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
