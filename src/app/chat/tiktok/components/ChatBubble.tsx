@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation';
 // import { ArrowDownCircleIcon, XIcon } from 'lucide-react';
 import ImagePreviewModal from '@/app/chat/tiktok/components/ImagePreviewModal';
 import { useChatContext } from '@/app/chat/tiktok/context/ChatContext'; 
+import TextMessage from './TextMessage';
+import UserProfileImage from './UserProfileImage';
 // import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
 const DEFAULT_CHAT_ID = 'customer_chat_1';
@@ -112,16 +114,8 @@ const ChatBubble = () => {
     }
   }, [messages]);
 
-  const scrollToBottom = () => {
-    const chatElement = chatContainerRef.current;
-    
-    if (chatElement) {
-      console.log('chatElement scrollToBottom', chatElement.clientHeight)
-      console.log('chatElement scrollToBottom ', chatElement.scrollHeight)
-      // เพิ่มค่าเล็กน้อยเข้าไปใน scrollHeight เพื่อให้เลื่อนไปจนสุดจริง ๆ
-      chatElement.scrollTo({ top: chatElement.scrollHeight, behavior: 'smooth' });
-    }
-  };
+
+
   // useEffect(() => {
   //   scrollToBottom();
   // }, [messages]);
@@ -181,7 +175,12 @@ const ChatBubble = () => {
                     {message.sender === "user" ? (
                       message.type === "TEXT" && message.text !== "" ? (
                         <div key={index} className="flex gap-4">
-                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                          <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          />
+                          {/* <div className="w-[50px] h-[50px] shrink-0 relative">
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
@@ -189,11 +188,12 @@ const ChatBubble = () => {
                               height={50}
                               alt="User avatar"
                             />
-                          </div>
+                          </div> */}
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[80%] bg-[#EAECEC] p-3 text-gray-800 rounded-b-3xl rounded-tl-sm rounded-tr-3xl break-words">
-                              <p className="text-black text-base leading-snug">{message.text}</p>
+                              {/* <p className="text-black text-base leading-snug">{message.text}</p> */}
+                              <TextMessage text={message.text} sender={message.sender}/>
                             </div>
                             {/* เวลา */}
                             <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
@@ -201,7 +201,7 @@ const ChatBubble = () => {
                         </div>
                       ) :  message.type === "PRODUCT_CARD" && Object.keys(message.product).length > 0 ? (
                         <div key={index} className="flex gap-4">
-                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                          {/* <div className="w-[50px] h-[50px] shrink-0 relative">
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
@@ -209,7 +209,12 @@ const ChatBubble = () => {
                               height={50}
                               alt="User avatar"
                             />
-                          </div>
+                          </div> */}
+                          <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          />
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[100%] bg-[#FFFFFF] p-4 text-gray-800 rounded-xl">
@@ -240,7 +245,7 @@ const ChatBubble = () => {
                         
                       ) : message.type === "ORDER_CARD" && Object.keys(message.order).length > 0 ? (
                         <div key={index} className="flex gap-4">
-                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                          {/* <div className="w-[50px] h-[50px] shrink-0 relative">
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
@@ -248,7 +253,12 @@ const ChatBubble = () => {
                               height={50}
                               alt="User avatar"
                             />
-                          </div>
+                          </div> */}
+                          <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          />
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[100%] bg-[#FFFFFF] p-4 text-gray-800 rounded-xl">
@@ -288,7 +298,12 @@ const ChatBubble = () => {
                         </div>
                       ) : message.type === "IMAGE" && message.img_url !== "" ? (
                         <div key={index} className="flex gap-4">
-                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                          <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          />
+                          {/* <div className="w-[50px] h-[50px] shrink-0 relative">
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
@@ -296,7 +311,7 @@ const ChatBubble = () => {
                               height={50}
                               alt="User avatar"
                             />
-                          </div>
+                          </div> */}
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.img_url)}>
@@ -323,14 +338,18 @@ const ChatBubble = () => {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
-                                <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                <>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
+                                </>
                               )
                             }
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.readStatus ? 'Read' : ''}</p>
+                            
                           </div>
                           {/* กล่องข้อความ */}
                           <div className="max-w-[80%] bg-[#000000] p-3 text-gray-800 rounded-b-3xl rounded-tr-sm rounded-tl-3xl break-words">
-                            <p className="text-white text-base leading-snug">{message.text}</p>
+                            {/* <p className="text-white text-base leading-snug">{message.text}</p> */}
+                            <TextMessage text={message.text} sender={message.sender}/>
                           </div>
                         </div>
                       ) : message.type === "PRODUCT_CARD" && Object.keys(message.product).length > 0 ? (
@@ -413,10 +432,13 @@ const ChatBubble = () => {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
-                                <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                <>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
+                                </>
                               )
                             }
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.readStatus ? 'Read' : ''}</p>
+                            
                           </div>
                           {/* กล่องข้อความ */}
                           <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.img_url)}>
