@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'p16-common-sign-useastred.tiktokcdn-eu.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'sg-live.slatic.net',
         port: '',
         pathname: '/original/**',

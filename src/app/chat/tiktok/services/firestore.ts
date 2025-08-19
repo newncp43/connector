@@ -10,6 +10,7 @@ import {
   DocumentData,
   Query,
   doc,
+  where,
   getDoc,
   DocumentSnapshot,
   QueryDocumentSnapshot,
@@ -79,8 +80,13 @@ export const getPaginatedDialoguesQuery = (
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
   const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, pageId);
-
-  let dialoguesQuery = query(dialoguesCollectionRef, orderBy('timestamp', 'desc'), limit(count));
+  const allowedTypes = ['TEXT', 'PRODUCT_CARD', 'ORDER_CARD', 'IMAGE'];
+  let dialoguesQuery = query(
+    dialoguesCollectionRef, 
+    where('type', 'in', allowedTypes),
+    orderBy('timestamp', 'desc'), 
+    limit(count)
+  );
   if (lastVisibleDoc) {
     dialoguesQuery = query(dialoguesQuery, startAfter(lastVisibleDoc));
   }
