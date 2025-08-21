@@ -22,6 +22,7 @@ const Chat = () => {
   const userIdFromUrl = searchParams.get('userId');
   const userNameFromUrl = searchParams.get('userName');
   const disableChatFromUrl = searchParams.get('disableChat');
+  const nameFromUrl = searchParams.get('name');
 
   const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
   if (currentChatId === '') {
@@ -35,7 +36,8 @@ const Chat = () => {
     ui: uiFromUrl,
     userId: userIdFromUrl,
     userName: userNameFromUrl,
-    disableChat: disableChatFromUrl === "true"
+    disableChat: disableChatFromUrl === "true",
+    name: nameFromUrl
   } as ChatProps;
 
   return (

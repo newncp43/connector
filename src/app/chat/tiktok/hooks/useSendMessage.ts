@@ -1,7 +1,7 @@
 // src/hooks/useSendMessage.ts
 
 import { useState } from 'react';
-import { sendMessageToApi, sendMessageImageToApi } from '@/app/chat/tiktok/services/chatService';
+import { sendMessageToApi, sendMessageImageToApi, endChatToApi } from '@/app/chat/tiktok/services/chatService';
 import { SendMessagePayload, ChatProps } from '@/app/chat/tiktok/types/chat';
 
 // interface Error {
@@ -61,7 +61,28 @@ export const useSendMessage = () => {
       setIsLoading(false); // ไม่ว่าจะสำเร็จหรือล้มเหลว ก็หยุด loading
     }
   };
+  const endChat = async (chatProps: ChatProps) => {
+    setIsLoading(true); // เริ่ม loading
+    setError(null); // ล้าง error เก่า
+
+    try {
+      // เรียกใช้ service ที่เราสร้างไว้ในขั้นตอนที่ 1
+      await endChatToApi(chatProps);
+      
+    } catch (err: unknown) {
+      // ถ้าเกิด error
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('An unknown error occurred');
+      }
+      return null;
+      
+    } finally {
+      setIsLoading(false); // ไม่ว่าจะสำเร็จหรือล้มเหลว ก็หยุด loading
+    }
+  };
 
   // คืนค่าฟังก์ชันและ state ที่จำเป็นให้ component ไปใช้
-  return { sendMessage, isLoading, error, sendImageMessage };
+  return { sendMessage, isLoading, error, sendImageMessage, endChat };
 };

@@ -7,17 +7,26 @@ export interface Product {
   name: string;
   link: string;
   price: string;
+  actionUrl: string;
+  iconUrl: string;
+  title: string;
 }
 
 export interface Order {
   id: string;
   currency: string;
   image: string;
+  iconUrl: string;
+  content: string;
   name: string;
-  link: string;
+  actionUrl: string;
   price: string;
   status: string;
+  orderId: string;
   amount: number;
+  productName: string;
+  totalPrice: string;
+  itemsCount: string;
   product: Product;
 }
 
@@ -118,4 +127,5 @@ export interface ChatProps {
     userId: string,
     userName: string,
     disableChat: boolean
+    name: string;
 };

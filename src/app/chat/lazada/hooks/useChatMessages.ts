@@ -12,7 +12,8 @@ const MESSAGES_PER_PAGE = 50;
 const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
   
   const data = doc.data() as FirestoreDialogueData;
-  console.log('mapFirestoreDialogueToMessage doc', data)
+  if (data.type === 'order') console.log('mapFirestoreDialogueToMessage doc', data);
+  
   const timestamp = new Date(data.timestamp);
   
   switch (data.type) {

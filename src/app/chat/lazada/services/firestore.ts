@@ -11,6 +11,7 @@ import {
   Query,
   doc,
   getDoc,
+  where,
   DocumentSnapshot,
   QueryDocumentSnapshot,
   onSnapshot
@@ -80,8 +81,14 @@ export const getPaginatedDialoguesQuery = (
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
   const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, pageId);
+  const allowedTypes = ['text', 'order', 'item', 'image'];
 
-  let dialoguesQuery = query(dialoguesCollectionRef, orderBy('timestamp', 'desc'), limit(count));
+  let dialoguesQuery = query(
+    dialoguesCollectionRef, 
+    where('type', 'in', allowedTypes),
+    orderBy('timestamp', 'desc'), 
+    limit(count)
+  );
   if (lastVisibleDoc) {
     dialoguesQuery = query(dialoguesQuery, startAfter(lastVisibleDoc));
   }
