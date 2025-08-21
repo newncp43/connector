@@ -291,7 +291,7 @@ export default function Post() {
                   />
                   <button
                     onClick={() => handleReplySubmit(comment.id)}
-                    className="text-sm text-gray-400 hover:text-white"
+                    className="text-sm text-gray-300 hover:text-white"
                   >
                     Send
                   </button>
