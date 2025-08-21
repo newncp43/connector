@@ -26,6 +26,7 @@ export default function Post() {
   const targetCommentId = searchParams.get('commentId') || '';
   const orgId = searchParams.get('orgId') || '';
   const pageId = searchParams.get('pageId');
+  const notiCommentId = searchParams.get('notiCommentId');
   const { comments: fetchedComments, video } = usePost(tiktokPostId, targetCommentId)
 
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({})
@@ -147,19 +148,26 @@ export default function Post() {
 
   const formatDate = (timestamp: string) => {
     const date = new Date(Number(timestamp) * 1000)
-
+  
     const now = new Date()
     const diffMs = now.getTime() - date.getTime()
     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-
-    // ถ้าน้อยกว่าหรือเท่ากับ 3 วัน แสดงเป็น Xd ago
+  
+    // ถ้าน้อยกว่าหรือเท่ากับ 3 วัน → Xd ago
     if (diffDays <= 3) {
       if (diffDays === 0) return 'Today'
       return `${diffDays}d ago`
     }
-
-    // ถ้าเกิน 3 วัน แสดงเป็น YYYY-MM-DD
-    return date.toISOString().split('T')[0]
+  
+    // ถ้าเกิน 3 วัน → 8/21/2025, 10:53 AM
+    return date.toLocaleString('en-US', {
+      month: 'numeric',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    })
   }
 
   const handleNewCommentSubmit = async () => {
@@ -242,7 +250,11 @@ export default function Post() {
 
       return (
         // <div key={comment.id} className={`${level > 0 ? 'mt-2 ml-6' : 'mb-4'}`}>
-        <div key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}>
+        //<div key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}>
+          <div
+              key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}
+              className={`${comment.id === notiCommentId ? 'bg-yellow-600 rounded-lg p-2' : ''}`}
+            >
           <div className="flex items-start space-x-4">
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${getColorByName(comment.from.name)}`}
@@ -255,10 +267,10 @@ export default function Post() {
 
               <div className="flex justify-between items-end gap-2">
                 <p className="whitespace-pre-wrap">{comment.text}</p>
-                <Heart className="text-white w-4 h-4 flex-shrink-0" />
+                {/* <Heart className="text-white w-4 h-4 flex-shrink-0" /> */}
               </div>
 
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
+              <div className="flex justify-between text-xs mt-1">
                 <div className="flex space-x-4">
                   <span>{formatDate(comment.create_time)}</span>
                   <button
@@ -268,7 +280,7 @@ export default function Post() {
                     Reply
                   </button>
                 </div>
-                <span>{comment.likes}</span>
+                {/* <span>{comment.likes}</span> */}
               </div>
 
               {replyTo === comment.id && (
