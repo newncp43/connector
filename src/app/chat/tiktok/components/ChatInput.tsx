@@ -306,7 +306,7 @@ const ChatInput = () => {
                     ))
                     
                   }
-                  <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
+                  {/* <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
                     <input 
                       type="file" 
                       accept="image/*" 
@@ -320,7 +320,7 @@ const ChatInput = () => {
                     >
                       <PlusCircleIcon className="w-8 h-8 text-[rgb(82,94,99)] cursor-pointer"/>
                     </button>
-                  </div>
+                  </div> */}
               </div>
               
             ) : (
