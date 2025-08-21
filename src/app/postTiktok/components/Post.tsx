@@ -300,8 +300,13 @@ export default function Post() {
                   </button>
                 </div>
               )}
+              {hasReplies && (
+                <div className="mt-2">
+                  {renderComments(comment.replies, level + 1)}
+                </div>
+              )}
 
-              {hasReplies && !isExpanded && (
+              {/* {hasReplies && !isExpanded && (
                 <button
                   onClick={() => toggleReplies(comment.id)}
                   className="text-sm text-blue-400 mt-2 hover:underline"
@@ -322,7 +327,7 @@ export default function Post() {
                     Hide replies
                   </button>
                 </>
-              )}
+              )} */}
             </div>
           </div>
         </div>
