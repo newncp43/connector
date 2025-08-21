@@ -1,12 +1,12 @@
 // src/services/chatService.ts
 import { customAlphabet } from 'nanoid';
 
-import { SendMessagePayload, SendMessageResponse, ChatProps } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
+import { SendMessagePayload, SendMessageResponse, ChatProps, EndChatPayload } from '@/app/chat/tiktok/types/chat'; // สมมติว่าคุณมี type ของ message แล้ว
 // import { channel } from 'node:diagnostics_channel';
 
 const NEXT_PUBLIC_BASEURL_API = process.env.NEXT_PUBLIC_BASEURL_API
-const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
-const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
+// const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
+// const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 export const sendMessageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
   try {
     // if (typeof NEXT_PUBLIC_CHANNEL === 'string') {
@@ -78,6 +78,28 @@ export const sendMessageImageToApi = async (message: SendMessagePayload, chatPro
     throw new Error('An unexpected error occurred.');
   }
 };
+
+export const endChatToApi = async (chatProps: ChatProps): Promise<void> => {
+  const payload = {
+    tiktokId: chatProps.chatId,
+    channelId: chatProps.pageId,
+    agent: {
+        salesforce: {
+          id: chatProps.userId,
+          name: chatProps.userName
+        }
+    },
+  } as EndChatPayload
+  const response = await fetch(`${NEXT_PUBLIC_BASEURL_API}/connectx/api/tiktokconnector/${chatProps.orgId}/endChat`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        // 'Authorization': `Bearer ${token}` // ถ้ามี token
+      },
+      body: JSON.stringify(payload),
+  });
+  console.log('End chat response:', response);
+}
 
 export const genNanoId = (size?: number): string => {
   const defaultSize = (size) || 20;

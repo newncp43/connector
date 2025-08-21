@@ -51,6 +51,14 @@ export interface OrderCardMessage extends MessageBase {
   order: Order;
 }
 
+export interface EndChatMessage extends MessageBase {
+  type: 'endChat';
+  salesforce: {
+    id: string;
+    name: string;
+  }
+}
+
 // ----------------------------------------------------------------
 // 4. Final Type: Discriminated Union
 // ----------------------------------------------------------------
@@ -60,7 +68,8 @@ export type Message =
   | TextMessage 
   | ImageMessage 
   | ProductCardMessage 
-  | OrderCardMessage;
+  | OrderCardMessage
+  | EndChatMessage;
 
 // Interface สำหรับโครงสร้างของข้อความแชทแต่ละข้อความ
 // export interface Message {
@@ -103,6 +112,16 @@ export interface SendMessageResponse {
     url: string
   }
 }
+export interface EndChatPayload {
+    tiktokId: string,
+    agent: {
+        salesforce: {
+            id: string,
+            name: string
+        }
+    },
+    channelId: string,
+};
 
 export interface UserData {
   Name: string;
@@ -111,11 +130,12 @@ export interface UserData {
 }
 
 export interface ChatProps {
-    chatId: string,
-    orgId: string,
-    pageId: string,
-    ui: string,
-    userId: string,
-    userName: string,
-    disableChat: boolean
+    chatId: string;
+    orgId: string;
+    pageId: string;
+    ui: string;
+    userId: string;
+    userName: string;
+    disableChat: boolean;
+    name: string;
 };

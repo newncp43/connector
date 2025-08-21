@@ -8,13 +8,32 @@ import ImagePreviewModal from '@/app/chat/tiktok/components/ImagePreviewModal';
 import { useChatContext } from '@/app/chat/tiktok/context/ChatContext'; 
 import TextMessage from './TextMessage';
 import UserProfileImage from './UserProfileImage';
+import { ChatProps } from '@/app/chat/tiktok/types/chat';
+import { useEndChatMessage } from '@/app/chat/tiktok/hooks/useEndChatMessage';
 // import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
-const DEFAULT_CHAT_ID = 'customer_chat_1';
+// const DEFAULT_CHAT_ID = 'customer_chat_1';
 
 const ChatBubble = () => {
   const searchParams = useSearchParams(); // ดึง Query Parameters จาก URL
   const chatIdFromUrl = searchParams.get('tiktokId'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
+  const orgIdFromUrl = searchParams.get('orgId');
+  const pageIdFromUrl = searchParams.get('pageId');
+  const uiFromUrl = searchParams.get('ui');
+  const userIdFromUrl = searchParams.get('userId');
+  const userNameFromUrl = searchParams.get('userName');
+  const disableChatFromUrl = searchParams.get('disableChat');
+  const nameFromUrl = searchParams.get('name');
+  
+    const chatProps = {
+      chatId: chatIdFromUrl,
+      orgId: orgIdFromUrl,
+      pageId: pageIdFromUrl,
+      ui: uiFromUrl,
+      userId: userIdFromUrl,
+      userName: userNameFromUrl,
+      disableChat: disableChatFromUrl === "true"
+    } as ChatProps;
   // const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
   const chatContainerRef = useRef<HTMLDivElement>(null);
   // const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -24,7 +43,7 @@ const ChatBubble = () => {
   const [currentImageUrl, setCurrentImageUrl] = useState<string>('');
   const [showScrollButton, setShowScrollButton] = useState<boolean>(false);
 
-
+  const { endChat, isLoading, error: errorEndchat } = useEndChatMessage();
 
   const { messages, loading, hasMore, loadMore, error, userData } = useChatContext();
 
@@ -114,6 +133,35 @@ const ChatBubble = () => {
     }
   }, [messages]);
 
+  const handleEndChat = async () => {
+    
+    await endChat(chatProps);
+    // Implement your end chat logic here
+    console.log('Ending chat...');
+  };
+
+  const formatTimeToAmPm = (date: Date) => {
+    if (!(date instanceof Date)) {
+        console.error("Input is not a valid Date object.");
+        return '';
+    }
+
+    // จัดรูปแบบเวลาในรูปแบบ 12 ชั่วโมง โดยใช้ locale 'th-TH'
+    const formattedTime = date.toLocaleTimeString('th-TH', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+
+    // แทนที่คำที่ใช้ใน locale 'th-TH' ด้วย 'AM' หรือ 'PM'
+    const finalTime = formattedTime
+        .replace('หลังเที่ยง', 'PM')
+        .replace('ก่อนเที่ยง', 'AM')
+        .replace('เช้า', 'AM');
+
+    return finalTime;
+  }
+
 
 
   // useEffect(() => {
@@ -124,7 +172,9 @@ const ChatBubble = () => {
     <>
       <div className="flex items-center justify-between p-2 bg-[#000000]">
         <h1 className=" text-[white] text-base font-semibold">{userData?.Name || "User"}</h1>
-        <button className="p-1 bg-[#FF2B56] text-white text-sm rounded-md cursor-pointer">
+        <button className="p-1 bg-[#FF2B56] text-white text-sm rounded-md cursor-pointer"
+          onClick={handleEndChat}
+        >
             End chat
         </button>
       </div>
@@ -151,12 +201,11 @@ const ChatBubble = () => {
                     messageDate.getDate() === today.getDate() &&
                     messageDate.getMonth() === today.getMonth() &&
                     messageDate.getFullYear() === today.getFullYear();
-                  const currentDateString = isToday ? "วันนี้" :
-                    messageDate.toLocaleDateString("th-TH", {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric"
+                  const currentDateString = isToday ? "Today" :
+                    messageDate.toLocaleDateString("en-US", {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric"
                     });
 
                   const showDateSeparator = currentDateString !== lastDateString;
@@ -196,7 +245,7 @@ const ChatBubble = () => {
                               <TextMessage text={message.text} sender={message.sender}/>
                             </div>
                             {/* เวลา */}
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
                       ) :  message.type === "PRODUCT_CARD" && Object.keys(message.product).length > 0 ? (
@@ -239,7 +288,7 @@ const ChatBubble = () => {
                             </div>
                           </div>
                             {/* เวลา */}
-                          <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                          <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                         </div>
                         </div>
                         
@@ -293,7 +342,7 @@ const ChatBubble = () => {
                             </a>
                           </div>
                             {/* เวลา */}
-                          <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                          <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                         </div>
                         </div>
                       ) : message.type === "IMAGE" && message.img_url !== "" ? (
@@ -324,22 +373,28 @@ const ChatBubble = () => {
                               />
                             </div>
                             {/* เวลา */}
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
+                      ) : message.type === "endChat" ? (
+                        <div className="flex justify-center my-3">
+                        <span className="text-xs text-gray-500 bg-gray-100 px-4 py-1 rounded-full">
+                          {message.salesforce.name} ปิดการสนทนา {formatTimeToAmPm(message.timestamp)}
+                        </span>
+                      </div>
                       ) : null
                     ) : (
                       message.type === "TEXT" && message.text !== "" ? (
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
                                 <>
-                                  <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                                   <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                                 </>
                               )
@@ -356,8 +411,8 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
                           {/* กล่องข้อความ */}
@@ -387,8 +442,8 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
                           {/* กล่องข้อความ */}
@@ -427,13 +482,13 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
                                 <>
-                                  <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                  <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                                   <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                                 </>
                               )

@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import ImagePreviewModal from '@/app/chat/lazada/components/ImagePreviewModal';
 import { useChatContext } from '@/app/chat/lazada/context/ChatContext'; 
 import { RotateCcwIcon } from 'lucide-react';
+import TextMessage from '@/app/chat/lazada/components/TextMessage';
 // import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
 const DEFAULT_CHAT_ID = 'customer_chat_1';
@@ -113,16 +114,27 @@ const ChatBubble = () => {
     }
   }, [messages]);
 
-  const scrollToBottom = () => {
-    const chatElement = chatContainerRef.current;
-    
-    if (chatElement) {
-      console.log('chatElement scrollToBottom', chatElement.clientHeight)
-      console.log('chatElement scrollToBottom ', chatElement.scrollHeight)
-      // เพิ่มค่าเล็กน้อยเข้าไปใน scrollHeight เพื่อให้เลื่อนไปจนสุดจริง ๆ
-      chatElement.scrollTo({ top: chatElement.scrollHeight, behavior: 'smooth' });
+  const formatTimeToAmPm = (date: Date) => {
+    if (!(date instanceof Date)) {
+        console.error("Input is not a valid Date object.");
+        return '';
     }
-  };
+
+    // จัดรูปแบบเวลาในรูปแบบ 12 ชั่วโมง โดยใช้ locale 'th-TH'
+    const formattedTime = date.toLocaleTimeString('th-TH', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+
+    // แทนที่คำที่ใช้ใน locale 'th-TH' ด้วย 'AM' หรือ 'PM'
+    const finalTime = formattedTime
+        .replace('หลังเที่ยง', 'PM')
+        .replace('ก่อนเที่ยง', 'AM')
+        .replace('เช้า', 'AM');
+
+    return finalTime;
+  }
   // useEffect(() => {
   //   scrollToBottom();
   // }, [messages]);
@@ -158,12 +170,11 @@ const ChatBubble = () => {
                     messageDate.getDate() === today.getDate() &&
                     messageDate.getMonth() === today.getMonth() &&
                     messageDate.getFullYear() === today.getFullYear();
-                  const currentDateString = isToday ? "วันนี้" :
-                    messageDate.toLocaleDateString("th-TH", {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric"
+                  const currentDateString = isToday ? "Today" :
+                    messageDate.toLocaleDateString("en-US", {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric"
                     });
 
                   const showDateSeparator = currentDateString !== lastDateString;
@@ -194,10 +205,11 @@ const ChatBubble = () => {
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[80%] bg-[#EAECEC] p-3 text-gray-800 rounded-b-3xl rounded-tl-sm rounded-tr-3xl break-words">
-                              <p className="text-black text-base leading-snug">{message.text}</p>
+                              {/* <p className="text-black text-base leading-snug">{message.text}</p> */}
+                              <TextMessage text={message.text} sender={message.sender}/>
                             </div>
                             {/* เวลา */}
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
                       ) :  message.type === "item" && Object.keys(message.product).length > 0 ? (
@@ -219,18 +231,18 @@ const ChatBubble = () => {
                                 <div className="relative image w-[150px] h-[150px] rounded-xl overflow-hidden">
                                     <Image
                                       className=""
-                                      src={message?.product.image ?? "/product.png"}
+                                      src={message?.product.iconUrl ?? "/product.png"}
                                       fill
                                       style={{ objectFit: 'cover' }}
                                       alt="User avatar"
                                     />
                                 </div>
                                 
-                                <div className="detail w-[70%] p-4 flex flex-col justify-center gap-1">
-                                    <h1 className="text-base">{message.product.name}</h1>
+                                <div className="detail w-[70%] p-4 flex flex-col justify-start gap-1">
+                                    <h1 className="text-base">{message.product.title}</h1>
                                     {/* <p className="text-xs">จำหน่ายไปแล้ว 0 ชิ้น</p> */}
                                     {/* <h1 className="text-lg">฿ {message.product.price ? message.product.price : 0} <span className="text-xs line-through">฿{message.product.price  ? message.product.price  : 0}</span></h1> */}
-                                    <h1 className="text-lg text-[#F46F6E]">฿ {message.product.price ? message.product.price : 0}</h1>
+                                    <h1 className="text-lg text-[#F46F6E]">{message.product.price ? message.product.price : 0}</h1>
                                 </div>
                                 
                             </div>
@@ -241,12 +253,12 @@ const ChatBubble = () => {
                               </div>
                               คืนสินค้าได้ภายใน 7 วัน
                             </div>
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank">
+                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank" href={message.product.actionUrl}>
                               ดูรายละเอียด
                             </a>
                           </div>
                             {/* เวลา */}
-                          <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                          <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                         </div>
                         </div>
 
@@ -267,37 +279,44 @@ const ChatBubble = () => {
                             <p className="text-black text-[20px] leading-snug mb-2">ข้อมูลการสั่งซื้อ</p>
                             <hr className="my-2"/>
               
-                            <div className="flex bg-[#F5F5F5] rounded-xl">
+                            <div className="flex rounded-xl">
                                 <div className="relative image w-[150px] h-[150px] rounded-xl overflow-hidden">
                                     <Image
                                       className=""
-                                      src={message?.order?.product?.image ?? "/product.png"}
+                                      src={message?.order.iconUrl ?? "/product.png"}
                                       fill
                                       style={{ objectFit: 'cover' }}
                                       alt="User avatar"
                                     />
                                 </div>
                                 
-                                <div className="detail w-[70%] p-4 flex flex-col justify-start gap-1">
-                                    <h1 className="text-base">{message.order?.product?.name}</h1>
+                                <div className="detail w-[70%] px-4 flex flex-col justify-start gap-1">
+                                    <h1 className="text-base">{message.order.content}</h1>
+                                    {
+                                      message.order.itemsCount && Number(message.order.itemsCount) > 1 && (
+                                        <h1 className="text-sm text-[#7C8183]">{message.order.itemsCount} รายการทั้งหมด</h1>
+                                      )
+                                    }
+                                    
                                     {/* <p className="text-xs">{message.order.amount} รายการ ∙ ฿{message.order.price}</p> */}
                                 </div>
                                 
                             </div>
+                            <hr className="my-2"/>
                             <div className="flex justify-between mt-3">
                                 <h1 className="text-base text-[#525E62]">หมายเลขคำสั่งซื้อ :</h1>
-                                <h1 className="text-base text-[#525E62]">{message.order.id}</h1>
+                                <h1 className="text-base text-[#525E62]">{message.order.orderId}</h1>
                             </div>
                             {/* <div className="flex justify-between mt-2">
                                 <h1 className="text-base text-[#525E62]">สถานะ</h1>
                                 <h1 className="text-base">{message.order.status}</h1>
                             </div> */}
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.link} target="_blank">
+                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
                                 ดูรายละเอียด
                             </a>
                           </div>
                             {/* เวลา */}
-                          <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                          <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                         </div>
                         </div>
                       ) : message.type === "image" && message.img_url !== "" ? (
@@ -323,7 +342,7 @@ const ChatBubble = () => {
                               />
                             </div>
                             {/* เวลา */}
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
                       ) : null
@@ -337,14 +356,16 @@ const ChatBubble = () => {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
-                                <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                <><p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
+                                <p className="text-xs text-gray-500 whitespace-nowrap">Read</p></>
                               )
                             }
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.readStatus ? 'Read' : ''}</p>
+
                           </div>
                           {/* กล่องข้อความ */}
                           <div className="max-w-[80%] bg-[#000083] p-3 text-gray-800 rounded-b-3xl rounded-tr-sm rounded-tl-3xl break-words">
-                            <p className="text-white text-base leading-snug">{message.text}</p>
+                            {/* <p className="text-white text-base leading-snug">{message.text}</p> */}
+                            <TextMessage text={message.text} sender={message.sender}/>
                           </div>
                         </div>
                       ) : message.type === "item" && Object.keys(message.product).length > 0 ? (
@@ -352,7 +373,7 @@ const ChatBubble = () => {
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
                             <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
                           {/* กล่องข้อความ */}
@@ -383,7 +404,7 @@ const ChatBubble = () => {
                               </div>
                               คืนสินค้าได้ภายใน 7 วัน
                             </div>
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank">
+                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.product.actionUrl} target="_blank">
                               ดูรายละเอียด
                             </a>
                           </div>
@@ -393,41 +414,53 @@ const ChatBubble = () => {
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
                             <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
                           {/* กล่องข้อความ */}
                           <div className="max-w-[100%] bg-[#FFFFFF] p-4 text-gray-800 rounded-xl">
                             <p className="text-black text-[20px] leading-snug mb-2">ข้อมูลการสั่งซื้อ</p>
                             <hr className="my-2"/>
-                            <h1 className="text-base text-[#525E62]">Status: 
-                              <h1 className="text-base text-[#000000]">{message.order.status}</h1>
-                            </h1>
-                            <div className="flex bg-[#F5F5F5] rounded-xl">
+                            <div className="flex gap-2 mb-2">
+                              <h1 className="text-base text-[#525E62]">Status:</h1>
+                              <span className="text-base text-[#000000]"> {message.order?.status}</span>
+                            </div>
+                            
+                            <div className="flex rounded-xl">
                                 <div className=" relative image w-[150px] h-[150px] rounded-xl overflow-hidden">
                                      <Image
                                       className=""
-                                      src={message?.order?.product?.image ?? "/product.png"}
+                                      src={message?.order.iconUrl ?? "/product.png"}
                                       fill
                                       style={{ objectFit: 'cover' }}
                                       alt="User avatar"
                                     />
                                 </div>
                                 
-                                <div className="detail w-[70%] p-4 flex flex-col justify-center gap-1">
-                                    <h1 className="text-base">{message.order?.product?.name}</h1>
-                                    <p className="text-xs">{message.order.amount} รายการ ∙ ฿{message.order.price}</p>
+                                <div className="detail w-[70%] px-4 flex flex-col justify-start gap-1">
+                                    <h1 className="text-base">{message.order?.productName}</h1>
+                                    {
+                                      message.order.itemsCount && Number(message.order.itemsCount) > 1 && (
+                                        <h1 className="text-sm text-[#7C8183]">{message.order.itemsCount} รายการทั้งหมด</h1>
+                                      )
+                                    }
+                                    {/* <p className="text-xs">{message.order.amount} รายการ ∙ ฿{message.order.price}</p> */}
                                 </div>
                             </div>
                             <div className="flex justify-between mt-3">
-                                <h1 className="text-base text-[#525E62]">รหัสคำสั่งซื้อ</h1>
-                                <h1 className="text-base">{message.order.id}</h1>
+                                <h1 className="text-base text-[#525E62]">ราคารวม</h1>
+                                <h1 className="text-base text-[#FF9838]">{message.order.totalPrice}</h1>
+                            </div>
+                            <hr className="my-2"/>
+                            <div className="flex justify-between mt-3">
+                                <h1 className="text-base text-[#7C8183]">หมายเลขคำสั่งซื้อ:</h1>
+                                <h1 className="text-base text-[#7C8183]">{message.order.orderId}</h1>
                             </div>
                             <div className="flex justify-between mt-2">
-                                <h1 className="text-base text-[#525E62]">สถานะ</h1>
-                                <h1 className="text-base">{message.order.status}</h1>
+                                <h1 className="text-base text-[#7C8183]">วันที่สั่งซื้อ:</h1>
+                                <h1 className="text-base text-[#7C8183]">{message.order.content}</h1>
                             </div>
-                            <a className="bg-[#FF2B56] text-white rounded-xl w-full flex items-center justify-center p-2 mt-3 cursor-pointer"  href={message.order.link} target="_blank">
+                            <a className="bg-[#000083] text-white rounded-xl w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
                                 ดูรายละเอียด
                             </a>
                           </div>
@@ -441,10 +474,11 @@ const ChatBubble = () => {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
                               ) : (
-                                <p className="text-xs text-gray-500 whitespace-nowrap">{message.timestamp.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}</p>
+                                <><p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
+                                <p className="text-xs text-gray-500 whitespace-nowrap">Read</p></>
                               )
                             }
-                            <p className="text-xs text-gray-500 whitespace-nowrap">{message.readStatus ? 'Read' : ''}</p>
+                            
                           </div>
                           {/* กล่องข้อความ */}
                           <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.img_url)}>

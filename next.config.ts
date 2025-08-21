@@ -23,9 +23,36 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'sg-test-11.slatic.net',
+        port: '',
+        pathname: '/other/common/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'sg-live.slatic.net',
         port: '',
         pathname: '/original/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'filebroker-cdn.lazada.co.th',
+        port: '',
+        pathname: '/kf/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'th-live.slatic.net',
+        port: '',
+        pathname: '/**', // อนุญาตทุก path
+      },
+      // เพิ่มโดเมนอื่นๆ ที่คุณต้องการอนุญาตที่นี่
+      {
+        protocol: 'https',
+        hostname: '*.lazada.co.th',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.slatic.net',
       },
     ],
   },
