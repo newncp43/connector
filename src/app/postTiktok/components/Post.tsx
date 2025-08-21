@@ -233,11 +233,9 @@ export default function Post() {
     }
   }
 
-
   const renderComments = (items: TikTokComment[], level = 0) => {
     const seenKeys = new Set<string>()
     return items.map(comment => {
-      // console.log('comment', comment)
       if (!comment.id) {
         console.warn('Comment with missing id:', comment)
       } else if (seenKeys.has(comment.id)) {
@@ -245,31 +243,31 @@ export default function Post() {
       } else {
         seenKeys.add(comment.id)
       }
-      const isExpanded = expandedComments[comment.id] ?? false
+  
       const hasReplies = comment.replies && comment.replies.length > 0
-
+  
       return (
-        // <div key={comment.id} className={`${level > 0 ? 'mt-2 ml-6' : 'mb-4'}`}>
-        //<div key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}>
+        <div
+          key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}
+          className={`${level > 0 ? 'mt-2' : 'mb-4'}`} // spacing between items
+        >
+          {/* Row for this comment only — highlight applied here */}
           <div
-              key={comment.id || `${level}-${Math.random().toString(36).substr(2, 9)}`}
-              className={`${comment.id === notiCommentId ? 'bg-yellow-600 rounded-lg p-2' : ''}`}
-            >
-          <div className="flex items-start space-x-4">
+            className={`flex items-start space-x-4 ${comment.id === notiCommentId ? 'bg-yellow-600 rounded-lg p-2' : 'p-0'}`}
+          >
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${getColorByName(comment.from.name)}`}
             >
               {getInitial(comment.from.name)}
             </div>
-
+  
             <div className="flex-1">
               <p className="font-semibold">{comment.from.name}</p>
-
+  
               <div className="flex justify-between items-end gap-2">
                 <p className="whitespace-pre-wrap">{comment.text}</p>
-                {/* <Heart className="text-white w-4 h-4 flex-shrink-0" /> */}
               </div>
-
+  
               <div className="flex justify-between text-xs mt-1">
                 <div className="flex space-x-4">
                   <span>{formatDate(comment.create_time)}</span>
@@ -280,9 +278,8 @@ export default function Post() {
                     Reply
                   </button>
                 </div>
-                {/* <span>{comment.likes}</span> */}
               </div>
-
+  
               {replyTo === comment.id && (
                 <div className="mt-2 flex items-center space-x-2">
                   <input
@@ -300,41 +297,19 @@ export default function Post() {
                   </button>
                 </div>
               )}
-              {hasReplies && (
-                <div className="mt-2">
-                  {renderComments(comment.replies, level + 1)}
-                </div>
-              )}
-
-              {/* {hasReplies && !isExpanded && (
-                <button
-                  onClick={() => toggleReplies(comment.id)}
-                  className="text-sm text-blue-400 mt-2 hover:underline"
-                >
-                  View {comment.replies.length} {comment.replies.length === 1 ? 'reply' : 'replies'}
-                </button>
-              )}
-
-              {hasReplies && isExpanded && (
-                <>
-                  <div className="mt-2">
-                    {renderComments(comment.replies, level + 1)}
-                  </div>
-                  <button
-                    onClick={() => toggleReplies(comment.id)}
-                    className="text-sm text-gray-400 mt-2 hover:underline"
-                  >
-                    Hide replies
-                  </button>
-                </>
-              )} */}
             </div>
           </div>
+
+          {hasReplies && (
+            <div className={`mt-2 ${level >= 0 ? 'ml-6' : ''}`}>
+              {renderComments(comment.replies, level + 1)}
+            </div>
+          )}
         </div>
       )
     })
   }
-
+  
   return (
     <div className="min-h-screen bg-black text-white grid grid-cols-1 md:grid-cols-2">
       <div className="flex items-center justify-center ">
