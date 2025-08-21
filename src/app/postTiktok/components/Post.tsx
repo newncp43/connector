@@ -364,7 +364,7 @@ export default function Post() {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-gray-700 pt-4">
+        {/* <div className="mt-6 border-t border-gray-700 pt-4">
           <div className="flex items-center space-x-2">
             <input
               type="text"
@@ -380,7 +380,7 @@ export default function Post() {
               Send
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   )
