@@ -29,6 +29,7 @@ export interface FirestoreDialogueData {
   product: object;
   order: object;
   salesforce: object;
+  content: object;
   // เพิ่ม field อื่นๆ ที่มีใน dialogue
 }
 
@@ -81,7 +82,7 @@ export const getPaginatedDialoguesQuery = (
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
   const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, pageId);
-  const allowedTypes = ['TEXT', 'PRODUCT_CARD', 'ORDER_CARD', 'IMAGE', 'endChat'];
+  const allowedTypes = ['TEXT', 'PRODUCT_CARD', 'ORDER_CARD', 'IMAGE', 'EMOTICONS', 'endChat'];
   let dialoguesQuery = query(
     dialoguesCollectionRef, 
     where('type', 'in', allowedTypes),

@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '*.slatic.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'p16-pigeonfe-sg.ibyteimg.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
   async headers() {

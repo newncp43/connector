@@ -51,6 +51,13 @@ export interface OrderCardMessage extends MessageBase {
   order: Order;
 }
 
+export interface EmoticonsMessage extends MessageBase {
+  type: 'EMOTICONS';
+  content: {
+    url: string;
+  }
+}
+
 export interface EndChatMessage extends MessageBase {
   type: 'endChat';
   salesforce: {
@@ -69,7 +76,8 @@ export type Message =
   | ImageMessage 
   | ProductCardMessage 
   | OrderCardMessage
-  | EndChatMessage;
+  | EndChatMessag
+  | EmoticonsMessage;
 
 // Interface สำหรับโครงสร้างของข้อความแชทแต่ละข้อความ
 // export interface Message {
