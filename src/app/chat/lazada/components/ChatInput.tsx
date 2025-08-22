@@ -160,13 +160,14 @@ const ChatInput = () => {
           updateOptimisticMessages(optimisticImageMessage);
           setUploadedFiles([]); 
           const newMessage: SendMessagePayload = {
-            type: "IMAGE",
             file: file,
             messages: {
               text: ""
             },
-            chatId: currentChatId,
-            channelId: chatProps.pageId
+            to: currentChatId,
+            from : {
+              channelId: chatProps.pageId
+            }
           };
           
           try {
@@ -200,10 +201,11 @@ const ChatInput = () => {
         setInputValue('');
         
         const newMessage: SendMessagePayload = {
-          type: "TEXT",
           messages: { text: inputValue.trim() },
-          chatId: currentChatId,
-          channelId: chatProps.pageId
+          to: currentChatId,
+          from : {
+            channelId: chatProps.pageId
+          }
         };
 
         try {
@@ -304,7 +306,7 @@ const ChatInput = () => {
                   ))
                   
                 }
-                <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
+                {/* <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
                   <input 
                     type="file" 
                     accept="image/*" 
@@ -318,7 +320,7 @@ const ChatInput = () => {
                   >
                     <PlusCircleIcon className="w-8 h-8 text-[rgb(82,94,99)] cursor-pointer"/>
                   </button>
-                </div>
+                </div> */}
             </div>
             
           ) : (

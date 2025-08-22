@@ -23,7 +23,7 @@ const ChatBubble = () => {
   const userIdFromUrl = searchParams.get('userId');
   const userNameFromUrl = searchParams.get('userName');
   const disableChatFromUrl = searchParams.get('disableChat');
-  const nameFromUrl = searchParams.get('name');
+  // const nameFromUrl = searchParams.get('name');
   
     const chatProps = {
       chatId: chatIdFromUrl,

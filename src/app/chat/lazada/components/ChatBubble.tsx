@@ -8,6 +8,8 @@ import ImagePreviewModal from '@/app/chat/lazada/components/ImagePreviewModal';
 import { useChatContext } from '@/app/chat/lazada/context/ChatContext'; 
 import { RotateCcwIcon } from 'lucide-react';
 import TextMessage from '@/app/chat/lazada/components/TextMessage';
+import { ChatProps } from '@/app/chat/lazada/types/chat'; // Import ChatProps type
+import { useEndChatMessage } from '@/app/chat/lazada/hooks/useEndChatMessage';
 // import { getChatList } from '@/app/chat/tiktok/services/firestore'
 
 const DEFAULT_CHAT_ID = 'customer_chat_1';
@@ -15,7 +17,12 @@ const DEFAULT_CHAT_ID = 'customer_chat_1';
 const ChatBubble = () => {
   const searchParams = useSearchParams(); // ดึง Query Parameters จาก URL
   const chatIdFromUrl = searchParams.get('lazadaId'); // ดึงค่าของ parameter 'id' จาก URL (เช่น /chat?id=customer123)
-  // const currentChatId = chatIdFromUrl || DEFAULT_CHAT_ID;
+  const orgIdFromUrl = searchParams.get('orgId');
+  const pageIdFromUrl = searchParams.get('pageId');
+  const uiFromUrl = searchParams.get('ui');
+  const userIdFromUrl = searchParams.get('userId');
+  const userNameFromUrl = searchParams.get('userName');
+  const disableChatFromUrl = searchParams.get('disableChat');
   const chatContainerRef = useRef<HTMLDivElement>(null);
   // const messagesEndRef = useRef<HTMLDivElement>(null);
   const previousScrollHeight = useRef(0);
@@ -24,7 +31,17 @@ const ChatBubble = () => {
   const [currentImageUrl, setCurrentImageUrl] = useState<string>('');
   const [showScrollButton, setShowScrollButton] = useState<boolean>(false);
 
+    const { endChat, isLoading, error: errorEndchat } = useEndChatMessage();
 
+  const chatProps = {
+    chatId: chatIdFromUrl,
+    orgId: orgIdFromUrl,
+    pageId: pageIdFromUrl,
+    ui: uiFromUrl,
+    userId: userIdFromUrl,
+    userName: userNameFromUrl,
+    disableChat: disableChatFromUrl === "true"
+  } as ChatProps;
 
   const { messages, loading, hasMore, loadMore, error, userData } = useChatContext();
 
@@ -135,6 +152,13 @@ const ChatBubble = () => {
 
     return finalTime;
   }
+
+    const handleEndChat = async () => {
+    
+      await endChat(chatProps);
+      // Implement your end chat logic here
+      console.log('Ending chat...');
+    };
   // useEffect(() => {
   //   scrollToBottom();
   // }, [messages]);
@@ -143,7 +167,7 @@ const ChatBubble = () => {
     <>
       <div className="flex items-center justify-between p-2 bg-[#000083]">
         <h1 className=" text-[white] text-base font-semibold">{userData?.Name || "User"}</h1>
-        <button className="p-1 bg-[#FF2B56] text-white text-sm rounded-md cursor-pointer">
+        <button className="p-1 bg-[#FF2B56] text-white text-sm rounded-md cursor-pointer" onClick={handleEndChat} disabled={isLoading}>
             End chat
         </button>
       </div>
@@ -197,9 +221,9 @@ const ChatBubble = () => {
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
-                              width={50}
-                              height={50}
                               alt="User avatar"
+                              layout="fill" // ทำให้รูปภาพขยายเต็ม parent container
+                              objectFit="cover" // ครอบคลุมพื้นที่และตัดส่วนที่เกินออก
                             />
                           </div>
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
@@ -218,9 +242,9 @@ const ChatBubble = () => {
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
-                              width={50}
-                              height={50}
                               alt="User avatar"
+                              layout="fill" // ทำให้รูปภาพขยายเต็ม parent container
+                              objectFit="cover" // ครอบคลุมพื้นที่และตัดส่วนที่เกินออก
                             />
                           </div>
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
@@ -268,9 +292,9 @@ const ChatBubble = () => {
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
-                              width={50}
-                              height={50}
                               alt="User avatar"
+                              layout="fill" // ทำให้รูปภาพขยายเต็ม parent container
+                              objectFit="cover" // ครอบคลุมพื้นที่และตัดส่วนที่เกินออก
                             />
                           </div>
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
@@ -325,9 +349,9 @@ const ChatBubble = () => {
                             <Image
                               className="rounded-full"
                               src={userData?.profileImage || "/no-profile.png"}
-                              width={50}
-                              height={50}
                               alt="User avatar"
+                              layout="fill" // ทำให้รูปภาพขยายเต็ม parent container
+                              objectFit="cover" // ครอบคลุมพื้นที่และตัดส่วนที่เกินออก
                             />
                           </div>
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
@@ -345,13 +369,39 @@ const ChatBubble = () => {
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
+                      ) : message.type === "emoji" && message.content?.imgUrl ? (
+                        <div key={index} className="flex gap-4">
+                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                            <Image
+                              className="rounded-full"
+                              src={userData?.profileImage || "/no-profile.png"}
+                              alt="User avatar"
+                              layout="fill" // ทำให้รูปภาพขยายเต็ม parent container
+                              objectFit="cover" // ครอบคลุมพื้นที่และตัดส่วนที่เกินออก
+                            />
+                          </div>
+                          <div className="flex items-end justify-start gap-3 max-w-[90%]">
+                            {/* กล่องข้อความ */}
+                            <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.content.imgUrl)}>
+                              <Image
+                                className="object-cover rounded-xl"
+                                src={message?.content?.imgUrl ?? "/product.png"}
+                                width={150}
+                                height={150}
+                                alt="User avatar"
+                              />
+                            </div>
+                            {/* เวลา */}
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
+                          </div>
+                        </div>
                       ) : null
                     ) : (
                       message.type === "text" && message.text !== "" ? (
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
@@ -372,7 +422,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
@@ -413,7 +463,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
@@ -469,7 +519,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.sender}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>

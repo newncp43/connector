@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/lazada/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData } from '@/app/chat/lazada/types/chat';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EmoticonsMessage } from '@/app/chat/lazada/types/chat';
 import { redirect } from 'next/navigation';
 import { ChatProps } from '@/app/chat/lazada/types/chat'; // Import ChatProps type
 
@@ -53,6 +53,15 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
         type: 'order',
         order: data.content || {},
       } as OrderCardMessage;
+    case 'emoji':
+      return {
+        id: doc.id,
+        sender: data.sender || '',
+        timestamp: timestamp,
+        readStatus: data.readStatus || false,
+        type: 'emoji',
+        content: data.content || {},
+      } as EmoticonsMessage;
     default:
       return {
         id: doc.id,
@@ -179,6 +188,7 @@ export const useChatMessages = (chatProps: ChatProps) => {
                     // นี่คือข้อความใหม่ที่เพิ่งถูกเพิ่มเข้ามา
                     console.log('snapshot.docChanges() allMessages', allMessages)
                     console.log('snapshot.docChanges() change.doc', change.doc.data())
+                    console.log('snapshot.docChanges() change.docid ', change.doc.id)
                     const changeData = change.doc.data();
                     console.log('snapshot.docChanges() changeData', new Date(changeData.timestamp));
                     const newMessage = mapFirestoreDialogueToMessage(change.doc);
