@@ -81,7 +81,7 @@ export const getPaginatedDialoguesQuery = (
   lastVisibleDoc: QueryDocumentSnapshot<DocumentData> | null,
 ): Query<DocumentData> => {
   const dialoguesCollectionRef = getDialoguesCollectionRef(chatId, orgId, pageId);
-  const allowedTypes = ['text', 'order', 'item', 'image'];
+  const allowedTypes = ['text', 'order', 'item', 'image', 'emoji'];
 
   let dialoguesQuery = query(
     dialoguesCollectionRef, 

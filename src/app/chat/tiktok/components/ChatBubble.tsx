@@ -23,7 +23,7 @@ const ChatBubble = () => {
   const userIdFromUrl = searchParams.get('userId');
   const userNameFromUrl = searchParams.get('userName');
   const disableChatFromUrl = searchParams.get('disableChat');
-  const nameFromUrl = searchParams.get('name');
+  // const nameFromUrl = searchParams.get('name');
   
     const chatProps = {
       chatId: chatIdFromUrl,
@@ -382,6 +382,37 @@ const ChatBubble = () => {
                           {message.salesforce.name} ปิดการสนทนา {formatTimeToAmPm(message.timestamp)}
                         </span>
                       </div>
+                      ) : message.type === "EMOTICONS" && message.content?.url ? (
+                        <div key={index} className="flex gap-4">
+                          <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          />
+                          {/* <div className="w-[50px] h-[50px] shrink-0 relative">
+                            <Image
+                              className="rounded-full"
+                              src={userData?.profileImage || "/no-profile.png"}
+                              width={50}
+                              height={50}
+                              alt="User avatar"
+                            />
+                          </div> */}
+                          <div className="flex items-end justify-start gap-3 max-w-[90%]">
+                            {/* กล่องข้อความ */}
+                            <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.content.url)}>
+                            <Image
+                                className="object-cover rounded-xl"
+                                src={message?.content?.url ?? "/product.png"}
+                                width={150}
+                                height={150}
+                                alt="User avatar"
+                              />
+                            </div>
+                            {/* เวลา */}
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
+                          </div>
+                        </div>
                       ) : null
                     ) : (
                       message.type === "TEXT" && message.text !== "" ? (

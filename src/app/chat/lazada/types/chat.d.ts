@@ -60,6 +60,13 @@ export interface OrderCardMessage extends MessageBase {
   order: Order;
 }
 
+export interface EmoticonsMessage extends MessageBase {
+  type: 'emoji';
+  content: {
+    imgUrl: string;
+  }
+}
+
 // ----------------------------------------------------------------
 // 4. Final Type: Discriminated Union
 // ----------------------------------------------------------------
@@ -69,7 +76,8 @@ export type Message =
   | TextMessage 
   | ImageMessage 
   | ProductCardMessage 
-  | OrderCardMessage;
+  | OrderCardMessage
+  | EmoticonsMessage;
 
 // Interface สำหรับโครงสร้างของข้อความแชทแต่ละข้อความ
 // export interface Message {
@@ -93,14 +101,26 @@ export type Message =
 
 // Interface สำหรับ Payload ที่ใช้ในการส่งข้อความ (จาก Frontend ไปยัง API หรือตรงไปยัง Firestore)
 export interface SendMessagePayload {
-  type: 'TEXT' | 'IMAGE'; // ID ของผู้ส่ง (จะเป็น 'user' หรือ 'admin')
+  to: string; // ID ของผู้ส่ง (จะเป็น 'user' หรือ 'admin')
+  from: {
+    channelId: string
+  }
   messages: {
     text: string
-  }
-  channelId: string
-  file? : File,
-  chatId: string
+  },
+  file?: File
 }
+
+export interface EndChatPayload {
+    lazadaId: string,
+    agent: {
+        salesforce: {
+            id: string,
+            name: string
+        }
+    },
+    channelId: string,
+};
 
 // Interface สำหรับ Response ที่คาดว่าจะได้รับกลับมาจาก API หลังจากส่งข้อความ
 export interface SendMessageResponse {

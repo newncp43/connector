@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/tiktok/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EndChatMessage } from '@/app/chat/tiktok/types/chat';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EndChatMessage, EmoticonsMessage } from '@/app/chat/tiktok/types/chat';
 import { redirect } from 'next/navigation';
 import { ChatProps } from '@/app/chat/tiktok/types/chat'; // Import ChatProps type
 
@@ -61,6 +61,15 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
         salesforce: data.salesforce || {},
         type: 'endChat'
       } as EndChatMessage;
+    case 'EMOTICONS':
+      return {
+        id: doc.id,
+        sender: data.sender || '',
+        timestamp: timestamp,
+        readStatus: data.readStatus || false,
+        content: data.content || {},
+        type: 'EMOTICONS'
+      } as EmoticonsMessage;
     default:
       return {
         id: doc.id,
