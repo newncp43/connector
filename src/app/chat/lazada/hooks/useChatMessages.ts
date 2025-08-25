@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/lazada/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EmoticonsMessage } from '@/app/chat/lazada/types/chat';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EmoticonsMessage, EndChatMessage } from '@/app/chat/lazada/types/chat';
 import { redirect } from 'next/navigation';
 import { ChatProps } from '@/app/chat/lazada/types/chat'; // Import ChatProps type
 
@@ -12,7 +12,7 @@ const MESSAGES_PER_PAGE = 50;
 const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
   
   const data = doc.data() as FirestoreDialogueData;
-  if (data.type === 'order') console.log('mapFirestoreDialogueToMessage doc', data);
+  console.log('mapFirestoreDialogueToMessage doc', data);
   
   const timestamp = new Date(data.timestamp);
   
@@ -53,6 +53,15 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
         type: 'order',
         order: data.content || {},
       } as OrderCardMessage;
+    case 'endChat':
+      return {
+        id: doc.id,
+        sender: data.sender || '',
+        timestamp: timestamp,
+        readStatus: data.readStatus || false,
+        salesforce: data.salesforce || {},
+        type: 'endChat'
+      } as EndChatMessage;
     case 'emoji':
       return {
         id: doc.id,
@@ -186,22 +195,26 @@ export const useChatMessages = (chatProps: ChatProps) => {
             snapshot.docChanges().forEach(change => {
                 if (change.type === 'added') {
                     // นี่คือข้อความใหม่ที่เพิ่งถูกเพิ่มเข้ามา
-                    console.log('snapshot.docChanges() allMessages', allMessages)
-                    console.log('snapshot.docChanges() change.doc', change.doc.data())
-                    console.log('snapshot.docChanges() change.docid ', change.doc.id)
+                    // console.log('snapshot.docChanges() allMessages', allMessages)
+                    // console.log('snapshot.docChanges() change.doc', change.doc.data())
+                    // console.log('snapshot.docChanges() change.docid ', change.doc.id)
                     const changeData = change.doc.data();
-                    console.log('snapshot.docChanges() changeData', new Date(changeData.timestamp));
+                    // console.log('snapshot.docChanges() changeData', new Date(changeData.timestamp));
                     const newMessage = mapFirestoreDialogueToMessage(change.doc);
                     newMessage.timestamp = new Date(changeData.timestamp);
-                    // console.log('snapshot.docChanges() newMessage', newMessage)
-                    setFirebaseMessages(prevMessages => {
-                        // ป้องกันการเพิ่มข้อความเดิมซ้ำ
-                
-                        if (!prevMessages.some(msg => msg.id === newMessage.id)) {
-                            return sortMessagesByTimestampAscending([...prevMessages, newMessage]);
-                        }
-                        return prevMessages;
-                    });
+                    console.log('snapshot.docChanges() newMessage', newMessage)
+                    if (newMessage.type !== 'image') {
+                      setFirebaseMessages(prevMessages => {
+                          // ป้องกันการเพิ่มข้อความเดิมซ้ำ
+                          console.log('snapshot.docChanges() prevMessages', prevMessages);
+                          if (!prevMessages.some(msg => msg.id === newMessage.id)) {
+                              return sortMessagesByTimestampAscending([...prevMessages, newMessage]);
+                          }
+                          return prevMessages;
+                      });
+                    }
+                   
+                    
                 }
             });
         }

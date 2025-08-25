@@ -382,7 +382,7 @@ const ChatBubble = () => {
                           </div>
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
-                            <div className="max-w-[100%] bg-[#FFFFFF] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.content.imgUrl)}>
+                            <div className="max-w-[100%] text-gray-800 rounded-xl" onClick={() => openImagePreview(message.content.imgUrl)}>
                               <Image
                                 className="object-cover rounded-xl"
                                 src={message?.content?.imgUrl ?? "/product.png"}
@@ -502,7 +502,7 @@ const ChatBubble = () => {
                                 <h1 className="text-base text-[#FF9838]">{message.order.totalPrice}</h1>
                             </div>
                             <hr className="my-2"/>
-                            <div className="flex justify-between mt-3">
+                            <div className="flex justify-between mt-3 gap-4">
                                 <h1 className="text-base text-[#7C8183]">หมายเลขคำสั่งซื้อ:</h1>
                                 <h1 className="text-base text-[#7C8183]">{message.order.orderId}</h1>
                             </div>

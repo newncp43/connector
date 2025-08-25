@@ -34,8 +34,8 @@ export interface FirestoreDialogueData {
 }
 
 
-const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
-const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
+// const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
+// const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 
 
 
