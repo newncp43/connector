@@ -67,6 +67,14 @@ export interface EmoticonsMessage extends MessageBase {
   }
 }
 
+export interface EndChatMessage extends MessageBase {
+  type: 'endChat';
+  salesforce: {
+    id: string;
+    name: string;
+  }
+}
+
 // ----------------------------------------------------------------
 // 4. Final Type: Discriminated Union
 // ----------------------------------------------------------------
@@ -77,7 +85,8 @@ export type Message =
   | ImageMessage 
   | ProductCardMessage 
   | OrderCardMessage
-  | EmoticonsMessage;
+  | EmoticonsMessage
+  | EndChatMessage;
 
 // Interface สำหรับโครงสร้างของข้อความแชทแต่ละข้อความ
 // export interface Message {

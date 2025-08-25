@@ -28,6 +28,7 @@ export interface FirestoreDialogueData {
   timestamp: number;
   product: object;
   order: object;
+  salesforce: object;
   content: object;
   // เพิ่ม field อื่นๆ ที่มีใน dialogue
 }

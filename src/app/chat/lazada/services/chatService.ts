@@ -5,8 +5,8 @@ import { SendMessagePayload, SendMessageResponse, ChatProps, EndChatPayload } fr
 // import { channel } from 'node:diagnostics_channel';
 
 const NEXT_PUBLIC_BASEURL_API = process.env.NEXT_PUBLIC_BASEURL_API
-const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
-const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
+// const NEXT_PUBLIC_ORGANIZES = process.env.NEXT_PUBLIC_ORGANIZES
+// const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 export const sendMessageToApi = async (message: SendMessagePayload, chatProps: ChatProps): Promise<SendMessageResponse> => {
   try {
     // if (typeof NEXT_PUBLIC_CHANNEL === 'string') {
