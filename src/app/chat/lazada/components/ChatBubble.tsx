@@ -277,9 +277,14 @@ const ChatBubble = () => {
                               </div>
                               คืนสินค้าได้ภายใน 7 วัน
                             </div>
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank" href={message.product.actionUrl}>
-                              ดูรายละเอียด
-                            </a>
+                            {
+                              message.product.actionUrl !== "" && (
+                                <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank" href={message.product.actionUrl}>
+                                  ดูรายละเอียด
+                                </a>
+                              )
+                            }
+                            
                           </div>
                             {/* เวลา */}
                           <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
@@ -460,9 +465,13 @@ const ChatBubble = () => {
                               </div>
                               คืนสินค้าได้ภายใน 7 วัน
                             </div>
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.product.actionUrl} target="_blank">
-                              ดูรายละเอียด
-                            </a>
+                            {
+                              message.product.actionUrl !== "" && (
+                                <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" target="_blank" href={message.product.actionUrl}>
+                                  ดูรายละเอียด
+                                </a>
+                              )
+                            }
                           </div>
                         </div>
                       ) : message.type === "order" && Object.keys(message.order).length > 0 ? (
