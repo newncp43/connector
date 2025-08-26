@@ -335,9 +335,15 @@ const ChatBubble = () => {
                                 <h1 className="text-base text-[#525E62]">สถานะ</h1>
                                 <h1 className="text-base">{message.order.status}</h1>
                             </div> */}
-                            <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
-                                ดูรายละเอียด
-                            </a>
+                            
+                            {
+                              message.order.actionUrl !== "" || message.order.actionUrl && (
+                                <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
+                                  ดูรายละเอียด
+                              </a>
+                              )
+                            }
+                            
                           </div>
                             {/* เวลา */}
                           <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
@@ -510,9 +516,13 @@ const ChatBubble = () => {
                                 <h1 className="text-base text-[#7C8183]">วันที่สั่งซื้อ:</h1>
                                 <h1 className="text-base text-[#7C8183]">{message.order.content}</h1>
                             </div>
-                            <a className="bg-[#000083] text-white rounded-xl w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
-                                ดูรายละเอียด
-                            </a>
+                            {
+                              message.order.actionUrl !== "" || message.order.actionUrl && (
+                                <a className="bg-[#000083] text-white rounded-lg w-full flex items-center justify-center p-2 mt-3 cursor-pointer" href={message.order.actionUrl} target="_blank">
+                                  ดูรายละเอียด
+                              </a>
+                              )
+                            }
                           </div>
                         </div>
                       ) : message.type === "image" && message.img_url !== "" ?  (
