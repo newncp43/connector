@@ -153,7 +153,7 @@ const ChatBubble = () => {
     return finalTime;
   }
 
-    const handleEndChat = async () => {
+  const handleEndChat = async () => {
     
       await endChat(chatProps);
       // Implement your end chat logic here
@@ -379,6 +379,12 @@ const ChatBubble = () => {
                             {/* เวลา */}
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
+                        </div>
+                      ) : message.type === "endChat" ? (
+                        <div className="flex justify-center my-3">
+                          <span className="text-xs text-gray-500 bg-gray-100 px-4 py-1 rounded-full">
+                            {message.salesforce.name} ปิดการสนทนา {formatTimeToAmPm(message.timestamp)}
+                          </span>
                         </div>
                       ) : message.type === "emoji" && message.content?.imgUrl ? (
                         <div key={index} className="flex gap-4">
