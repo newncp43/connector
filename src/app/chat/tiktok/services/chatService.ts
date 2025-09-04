@@ -48,7 +48,12 @@ export const sendMessageImageToApi = async (message: SendMessagePayload, chatPro
     formData.append('chatId', message.chatId);
     const obj = {
         channelId: chatProps.pageId,
-        agent: {}
+        agent: {
+          salesforce: {
+            id: chatProps.userId,
+            name: chatProps.userName
+          }
+        }
     }
     formData.append('from', JSON.stringify(obj));
     formData.append('dialogId', genNanoId());

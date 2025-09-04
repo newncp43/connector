@@ -151,6 +151,12 @@ const ChatInput = () => {
           const url = URL.createObjectURL(uploadedFiles[0]);
           const optimisticImageMessage: ImageMessage = {
             id: tempId,
+            agent: {
+              salesforce: {
+                  id: chatProps.userId,
+                  name: chatProps.userName
+              }
+            },
             sender: 'agent',
             type: 'IMAGE',
             img_url: url, // ใช้ Object URL สำหรับ Preview
@@ -168,7 +174,13 @@ const ChatInput = () => {
               text: ""
             },
             chatId: currentChatId,
-            channelId: chatProps.pageId
+            channelId: chatProps.pageId,
+            agent: {
+              salesforce: {
+                  id: chatProps.userId,
+                  name: chatProps.userName
+              }
+            },
           };
           
           try {
@@ -191,6 +203,12 @@ const ChatInput = () => {
         const optimisticTextMessage: TextMessage = {
           id: tempId,
           sender: 'agent',
+          agent: {
+            salesforce: {
+                id: chatProps.userId,
+                name: chatProps.userName
+            }
+          },
           text: inputValue.trim(),
           type: 'TEXT',
           timestamp: new Date(),
@@ -203,6 +221,12 @@ const ChatInput = () => {
         
         const newMessage: SendMessagePayload = {
           type: "TEXT",
+          agent: {
+              salesforce: {
+                  id: chatProps.userId,
+                  name: chatProps.userName
+              }
+          },
           messages: { text: inputValue.trim() },
           chatId: currentChatId,
           channelId: chatProps.pageId
