@@ -19,6 +19,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'TEXT':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -28,6 +29,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'IMAGE':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -37,6 +39,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'PRODUCT_CARD':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -46,6 +49,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'ORDER_CARD':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -55,6 +59,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'endChat':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -64,6 +69,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'EMOTICONS':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -73,6 +79,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     default:
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
