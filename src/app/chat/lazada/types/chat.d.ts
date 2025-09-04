@@ -32,6 +32,12 @@ export interface Order {
 
 export interface MessageBase {
   id: string; // ID ของข้อความ
+  agent: {
+    salesforce: {
+      id: string;
+      name: string;
+    }
+  }
   sender: 'user' | 'agent' | 'admin'; // ผู้ส่งข้อความ
   timestamp: Date; // เวลาที่ส่ง
   readStatus: boolean;
@@ -113,6 +119,12 @@ export interface SendMessagePayload {
   to: string; // ID ของผู้ส่ง (จะเป็น 'user' หรือ 'admin')
   from: {
     channelId: string
+    agent: {
+      salesforce: {
+        id: string
+        name: string
+      }
+    }
   }
   messages: {
     text: string

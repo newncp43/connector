@@ -149,6 +149,12 @@ const ChatInput = () => {
           const url = URL.createObjectURL(uploadedFiles[0]);
           const optimisticImageMessage: ImageMessage = {
             id: tempId,
+            agent: {
+              salesforce: {
+                id: chatProps.userId || '',
+                name: chatProps.userName || ''
+              }
+            },
             sender: 'agent',
             type: 'image',
             img_url: url, // ใช้ Object URL สำหรับ Preview
@@ -166,7 +172,13 @@ const ChatInput = () => {
             },
             to: currentChatId,
             from : {
-              channelId: chatProps.pageId
+              channelId: chatProps.pageId,
+              agent: {
+                salesforce: {
+                  id: chatProps.userId || '',
+                  name: chatProps.userName || ''
+                }
+              }
             }
           };
           
@@ -189,6 +201,12 @@ const ChatInput = () => {
         // --- Logic สำหรับการส่งข้อความ ---
         const optimisticTextMessage: TextMessage = {
           id: tempId,
+          agent: {
+            salesforce: {
+              id: chatProps.userId || '',
+              name: chatProps.userName || ''
+            }
+          },
           sender: 'agent',
           text: inputValue.trim(),
           type: 'text',
@@ -204,7 +222,13 @@ const ChatInput = () => {
           messages: { text: inputValue.trim() },
           to: currentChatId,
           from : {
-            channelId: chatProps.pageId
+            channelId: chatProps.pageId,
+            agent: {
+              salesforce: {
+                id: chatProps.userId || '',
+                name: chatProps.userName || ''
+              }
+            }
           }
         };
 
