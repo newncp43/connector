@@ -418,7 +418,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.agent?.salesforce?.name}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>
@@ -439,7 +439,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.agent?.salesforce?.name}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
@@ -484,7 +484,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.agent?.salesforce?.name}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                             <p className="text-xs text-gray-500 whitespace-nowrap">Read</p>
                           </div>
@@ -544,7 +544,7 @@ const ChatBubble = () => {
                         <div key={index} className="flex items-end justify-end gap-3 ml-auto max-w-full">
                           {/* เวลา */}
                           <div className="flex flex-col items-end">
-                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{chatProps.userName}</p>
+                            <p className="text-xs text-[#2D3335] whitespace-nowrap">{message.agent?.salesforce?.name}</p>
                             {
                               message.isSending ? (
                                 <p className="text-xs text-gray-500 whitespace-nowrap">กำลังส่ง.....</p>

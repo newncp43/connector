@@ -30,6 +30,7 @@ export interface FirestoreDialogueData {
   order: object;
   salesforce: object;
   content: object;
+  agent: object;
   // เพิ่ม field อื่นๆ ที่มีใน dialogue
 }
 

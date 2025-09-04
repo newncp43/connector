@@ -20,6 +20,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'text':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -29,6 +30,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'image':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -38,6 +40,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'item':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -47,6 +50,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'order':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -56,6 +60,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'endChat':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -65,6 +70,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     case 'emoji':
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
@@ -74,6 +80,7 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
     default:
       return {
         id: doc.id,
+        agent: data.agent || {},
         sender: data.sender || '',
         timestamp: timestamp,
         readStatus: data.readStatus || false,
