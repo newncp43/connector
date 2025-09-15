@@ -51,7 +51,8 @@ export const getUser = async (chatId: string, orgId: string, pageId: string): Pr
 
     // ใช้ getDoc() เพื่อดึง DocumentSnapshot มา
     const chatDocSnap: DocumentSnapshot<DocumentData> = await getDoc(chatDocRef);
-    
+    console.log(`chatDocSnap `, chatDocSnap);
+    console.log(`chatDocSnap.exists() `, chatDocSnap.exists());
     // ตรวจสอบว่า Document มีอยู่จริงหรือไม่
     if (chatDocSnap.exists()) {
       // ถ้ามีอยู่จริง ให้คืนค่าข้อมูลพร้อมกับ Type Casting

@@ -4,7 +4,7 @@ const NotFoundPage = () => {
   return (
     <div className="flex flex-col items-center justify-center h-screen text-center bg-gray-100">
       <h1 className="text-8xl font-bold text-red-600">404</h1>
-      <p className="mt-4 text-2xl text-gray-700">Tiktok ID Not Found OR Invalid Chat ID</p>
+      <p className="mt-4 text-2xl text-gray-700">Invalid Chat ID</p>
     </div>
   )
 }
