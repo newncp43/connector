@@ -55,6 +55,7 @@ export const getUser = async (chatId: string, orgId: string, pageId: string): Pr
     console.log(`chatDocSnap.exists() `, chatDocSnap.exists());
     // ตรวจสอบว่า Document มีอยู่จริงหรือไม่
     if (chatDocSnap.exists()) {
+      console.log(`chatDocSnap.data() `, chatDocSnap.data());
       // ถ้ามีอยู่จริง ให้คืนค่าข้อมูลพร้อมกับ Type Casting
       return chatDocSnap.data() as UserData;
     } else {
