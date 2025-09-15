@@ -37,6 +37,7 @@ const Chat = () => {
     userName: userNameFromUrl,
     disableChat: disableChatFromUrl === "true"
   } as ChatProps;
+  console.log('chat chatProps', chatProps);
 
   return (
     <div className="flex flex-col h-screen">

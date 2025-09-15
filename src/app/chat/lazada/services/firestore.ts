@@ -45,6 +45,7 @@ const NEXT_PUBLIC_CHANNEL = process.env.NEXT_PUBLIC_CHANNEL
 
 export const getUser = async (chatId: string, orgId: string, pageId: string): Promise<UserData | null> => {
   try {
+    console.log(`chatDocSnap `, chatId,' + ', orgId,' + ', pageId);
     const CHAT_BASE_PATH = `Organizes/${orgId}/connector/lazada/channel/${pageId}/chat`;
     // ใช้ doc() เพื่อสร้าง Reference ไปยัง Document ของ Chat
     const chatDocRef = doc(db, CHAT_BASE_PATH, chatId);
