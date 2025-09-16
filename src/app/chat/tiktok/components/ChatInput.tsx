@@ -2,9 +2,10 @@
 
 // Import Hooks และ Library ที่จำเป็น
 import React, { useState, useRef, ChangeEvent, MouseEvent, useEffect } from 'react';
-import { Paperclip, Send } from 'lucide-react'; // Icon สำหรับ Paperclip และ Send
+import { Paperclip, Send, LayoutGrid, MessageSquareMore } from 'lucide-react';
 import Image from 'next/image';
-import { EllipsisHorizontalIcon, TrashIcon, PlusCircleIcon } from '@heroicons/react/24/solid'; // Icon 3 จุดแนวนอน
+
+import { EllipsisHorizontalIcon, TrashIcon } from '@heroicons/react/24/solid'; // Icon 3 จุดแนวนอน
 import ImagePreviewUploaderModal from '@/app/chat/tiktok/components/ImagePreviewUploaderModal'; // Component สำหรับ Modal Preview รูปภาพ
 import { useSendMessage } from '@/app/chat/tiktok/hooks/useSendMessage';
 
@@ -55,6 +56,7 @@ const ChatInput = () => {
   // useState สำหรับจัดการไฟล์ที่อัปโหลด
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [showPreview, setShowPreview] = useState<boolean>(false);
+  const [showBtnSend, setShowBtnSend] = useState<boolean>(false);
   const [currentImageUrl, setCurrentImageUrl] = useState<string>('');
   
   // useState สำหรับเก็บค่าข้อความที่พิมพ์ในช่อง
@@ -262,6 +264,31 @@ const ChatInput = () => {
     setUploadedFiles(prevFiles => prevFiles.filter(file => file !== fileToRemove));
   };
 
+  useEffect(() => {
+  // สร้างฟังก์ชันสำหรับตรวจสอบการ focus
+  const checkIfFocused = () => {
+    // ตรวจสอบว่า textAreaRef.current มีค่าและกำลังถูก focus อยู่หรือไม่
+    if (document.activeElement === textAreaRef.current) {
+      console.log('Textarea is currently focused!');
+      setShowBtnSend(true);
+      // คุณสามารถเพิ่มโค้ดที่ต้องการทำเมื่อ textarea ถูก focus ที่นี่
+    } else {
+      console.log('Textarea is not focused.');
+      setShowBtnSend(false);
+      // หรือโค้ดที่ต้องการทำเมื่อ textarea ไม่ได้ถูก focus
+    }
+  };
+
+    // เรียกใช้ฟังก์ชันนี้ในเหตุการณ์ที่ต้องการ
+    // เช่น เมื่อมีการคลิกที่ใดๆ บนหน้าจอ
+    document.addEventListener('click', checkIfFocused);
+
+    // อย่าลืม cleanup event listener เมื่อ component ถูก unmount
+    return () => {
+      document.removeEventListener('click', checkIfFocused);
+    };
+  }, []);
+
   // --- ส่วน Render JSX (UI) ---
   return (
     <div className={`${chatProps.disableChat && "hidden"}`}>
@@ -372,7 +399,7 @@ const ChatInput = () => {
           
 
             {/* ส่วนไอคอนด้านข้าง (ปุ่มอัปโหลด/ส่ง) */}
-            <div className="flex items-center ml-4 space-x-2">
+            <div className="flex items-center ml-4 space-x-2 relative">
               
               {/* ปุ่มอัปโหลดไฟล์ (แสดงเมื่อยังไม่มีไฟล์) */}
               {uploadedFiles.length === 0 && (
@@ -395,8 +422,13 @@ const ChatInput = () => {
                   </button>
                 </>
               )}
+
               
-              {/* ปุ่มส่งข้อความ */}
+              {/* <div className=' absolute z-90 bottom-15 inline-block w-full text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-xs'>
+                    <MessageSquareMore className='w-5 h-5'/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#6a7282" d="M9.562 3a7.5 7.5 0 0 0-6.798 10.673l-.724 2.842a1.25 1.25 0 0 0 1.504 1.524c.75-.18 1.903-.457 2.93-.702A7.5 7.5 0 1 0 9.561 3Zm-6 7.5a6 6 0 1 1 3.33 5.375l-.244-.121l-.264.063c-.923.22-1.99.475-2.788.667l.69-2.708l.07-.276l-.13-.253a5.971 5.971 0 0 1-.664-2.747Zm11 10.5a7.475 7.475 0 0 1-5.1-2h.1c.718 0 1.415-.089 2.08-.257c.865.482 1.86.757 2.92.757c.96 0 1.866-.225 2.67-.625l.243-.121l.264.063c.922.22 1.966.445 2.74.61c-.175-.751-.414-1.756-.642-2.651l-.07-.276l.13-.253a5.971 5.971 0 0 0 .665-2.747a5.995 5.995 0 0 0-2.747-5.042a8.44 8.44 0 0 0-.8-2.047a7.503 7.503 0 0 1 4.344 10.263c.253 1.008.509 2.1.671 2.803a1.244 1.244 0 0 1-1.467 1.5a132.62 132.62 0 0 1-2.913-.64a7.476 7.476 0 0 1-3.088.663Z"/></svg>
+              </div> */}
+
               <button 
                 onClick={handleSend} // เมื่อคลิก จะส่งข้อความ
                 disabled={isLoading}
@@ -409,6 +441,10 @@ const ChatInput = () => {
               >
                 <Send className="text-white" size={20} />
               </button>
+
+              
+              
+              
             </div>
 
           </div>
