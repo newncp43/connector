@@ -412,6 +412,33 @@ const ChatBubble = () => {
                             <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
                           </div>
                         </div>
+                      ) : message.type === "video" && message.url ? (
+                        <div key={index} className="flex gap-4">
+                          {/* <UserProfileImage
+                            name={userData?.Name || "Unknown"}
+                            imageUrl={userData?.profileImage || "/no-profile.png"}
+                            size={50}
+                          /> */}
+                          <div className="w-[50px] h-[50px] shrink-0 relative">
+                            <Image
+                              className="rounded-full"
+                              src={userData?.profileImage || "/no-profile.png"}
+                              width={50}
+                              height={50}
+                              alt="User avatar"
+                            />
+                          </div>
+                          <div className="flex items-end justify-start gap-3 max-w-[90%]">
+                            {/* กล่องข้อความ */}
+                            <div className="max-w-[100%] text-gray-800 rounded-xl">
+                              <video width="320" height="240" controls preload="none" poster={message.content.imgUrl} className="rounded-xl">
+                                <source src={message.url} type="video/mp4" />
+                              </video>
+                            </div>
+                            {/* เวลา */}
+                            <p className="text-xs text-gray-500 whitespace-nowrap">{formatTimeToAmPm(message.timestamp)}</p>
+                          </div>
+                        </div>
                       ) : null
                     ) : (
                       message.type === "text" && message.text !== "" ? (

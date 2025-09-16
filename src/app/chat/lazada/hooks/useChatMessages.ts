@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { onSnapshot, QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { getPaginatedDialoguesQuery, FirestoreDialogueData, getUser } from '@/app/chat/lazada/services/firestore';
-import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EmoticonsMessage, EndChatMessage } from '@/app/chat/lazada/types/chat';
+import { Message, TextMessage, ImageMessage, ProductCardMessage, OrderCardMessage, UserData, EmoticonsMessage, EndChatMessage, VideoMessage } from '@/app/chat/lazada/types/chat';
 import { redirect } from 'next/navigation';
 import { ChatProps } from '@/app/chat/lazada/types/chat'; // Import ChatProps type
 
@@ -67,6 +67,17 @@ const mapFirestoreDialogueToMessage = (doc: QueryDocumentSnapshot): Message => {
         salesforce: data.salesforce || {},
         type: 'endChat'
       } as EndChatMessage;
+    case 'video':
+      return {
+        id: doc.id,
+        agent: data.agent || {},
+        sender: data.sender || '',
+        timestamp: timestamp,
+        readStatus: data.readStatus || false,
+        type: 'video',
+        content: data.content || {},
+        url: data.url || '',
+      } as VideoMessage;
     case 'emoji':
       return {
         id: doc.id,
