@@ -72,6 +72,15 @@ export interface EndChatMessage extends MessageBase {
   }
 }
 
+export interface VideoMessage extends MessageBase {
+  type: 'VIDEO';
+  content: {
+    url: string;
+    cover: string;
+    expire_time: number;
+  }
+}
+
 // ----------------------------------------------------------------
 // 4. Final Type: Discriminated Union
 // ----------------------------------------------------------------
@@ -83,7 +92,8 @@ export type Message =
   | ProductCardMessage 
   | OrderCardMessage
   | EndChatMessag
-  | EmoticonsMessage;
+  | EmoticonsMessage
+  | VideoMessage;
 
 // Interface สำหรับโครงสร้างของข้อความแชทแต่ละข้อความ
 // export interface Message {
