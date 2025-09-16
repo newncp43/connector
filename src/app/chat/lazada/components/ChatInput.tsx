@@ -409,6 +409,7 @@ const ChatInput = () => {
             >
               <Send className="text-white" size={20} />
             </button>
+            
           </div>
 
         </div>
