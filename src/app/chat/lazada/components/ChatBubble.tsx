@@ -431,7 +431,7 @@ const ChatBubble = () => {
                           <div className="flex items-end justify-start gap-3 max-w-[90%]">
                             {/* กล่องข้อความ */}
                             <div className="max-w-[100%] text-gray-800 rounded-xl">
-                              <video width="320" height="240" controls preload="none" poster={message.content.imgUrl} className="rounded-xl">
+                              <video width="230" height="100" controls preload="none" poster={message.content.imgUrl} className="rounded-xl">
                                 <source src={message.url} type="video/mp4" />
                               </video>
                             </div>
