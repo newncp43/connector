@@ -156,6 +156,7 @@ export interface EndChatPayload {
 export interface UserData {
   Name: string;
   profileImage: string;
+  tiktokId: string;
   // อื่นๆ
 }
 

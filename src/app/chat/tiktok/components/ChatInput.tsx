@@ -2,8 +2,11 @@
 
 // Import Hooks และ Library ที่จำเป็น
 import React, { useState, useRef, ChangeEvent, MouseEvent, useEffect } from 'react';
-import { Paperclip, Send, LayoutGrid, MessageSquareMore } from 'lucide-react';
+import { Paperclip, Send } from 'lucide-react';
 import Image from 'next/image';
+
+import LayoutGridTemplateButton from './LayoutGridTemplateButton';
+import LayoutGridTemplate from './LayoutGridTemplate';
 
 import { EllipsisHorizontalIcon, TrashIcon } from '@heroicons/react/24/solid'; // Icon 3 จุดแนวนอน
 import ImagePreviewUploaderModal from '@/app/chat/tiktok/components/ImagePreviewUploaderModal'; // Component สำหรับ Modal Preview รูปภาพ
@@ -57,6 +60,7 @@ const ChatInput = () => {
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [showPreview, setShowPreview] = useState<boolean>(false);
   const [showBtnSend, setShowBtnSend] = useState<boolean>(false);
+
   const [currentImageUrl, setCurrentImageUrl] = useState<string>('');
   
   // useState สำหรับเก็บค่าข้อความที่พิมพ์ในช่อง
@@ -68,6 +72,8 @@ const ChatInput = () => {
   
   // useRef สำหรับอ้างอิง DOM element ของ input type="file"
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+
 
   // --- Logic สำหรับการปรับขนาด (Resizing Logic) ---
 
@@ -271,6 +277,7 @@ const ChatInput = () => {
     if (document.activeElement === textAreaRef.current) {
       console.log('Textarea is currently focused!');
       setShowBtnSend(true);
+      setOpenLayoutGridTemplate(false);
       // คุณสามารถเพิ่มโค้ดที่ต้องการทำเมื่อ textarea ถูก focus ที่นี่
     } else {
       console.log('Textarea is not focused.');
@@ -289,6 +296,21 @@ const ChatInput = () => {
     };
   }, []);
 
+
+  const [openLayoutGridTemplate, setOpenLayoutGridTemplate] = useState<boolean>(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const layoutGridRef = useRef<HTMLDivElement>(null);
+  const handleToggle = () => {
+    setOpenLayoutGridTemplate(!openLayoutGridTemplate);
+  };
+
+  const closeLayoutGridTemplate = () => {
+    setOpenLayoutGridTemplate(false);
+  };
+
+  
+  
+
   // --- ส่วน Render JSX (UI) ---
   return (
     <div className={`${chatProps.disableChat && "hidden"}`}>
@@ -306,105 +328,66 @@ const ChatInput = () => {
               </div>
             </div>
       </div>
-        {/* Container หลักสำหรับ Input Area */}
-        <div className="flex flex-col bg-white">
+      {
+        openLayoutGridTemplate && (
+          <div className='border-b border-gray-200'>
+            <LayoutGridTemplate />
+          </div>
+        )
+      }
+      
+      {/* Container หลักสำหรับ Input Area */}
+      <div className="flex flex-col bg-white">
+        
+        {/* ส่วนปรับขนาด (Resizer Handle) */}
+        
+
+        {/* ส่วนช่องพิมพ์และปุ่มต่างๆ */}
+        <div className="flex items-end p-4">
           
-          {/* ส่วนปรับขนาด (Resizer Handle) */}
+          {/* ช่องพิมพ์ข้อความ (Textarea) */}
           
+          {uploadedFiles.length > 0 ? (
+            <div className="flex-1 w-full flex overflow-x-auto">
+                {
+                  uploadedFiles.map((file, index) => (
+                    <div key={index} className="relative w-[100px] h-[100px] shrink-0 group p-2 border-1 rounded-xs">
+                      {/* รูปภาพ Preview */}
+                      <Image
+                        src={URL.createObjectURL(file)}
+                        alt={`Preview ${index + 1}`}
+                        fill
+                        style={{ objectFit: 'contain' }}
+                        className="p-1"
+                      />
 
-          {/* ส่วนช่องพิมพ์และปุ่มต่างๆ */}
-          <div className="flex items-end p-4">
-            
-            {/* ช่องพิมพ์ข้อความ (Textarea) */}
-            
-            {uploadedFiles.length > 0 ? (
-              <div className="flex-1 w-full flex overflow-x-auto">
-                  {
-                    uploadedFiles.map((file, index) => (
-                      <div key={index} className="relative w-[100px] h-[100px] shrink-0 group p-2 border-1 rounded-xs">
-                        {/* รูปภาพ Preview */}
-                        <Image
-                          src={URL.createObjectURL(file)}
-                          alt={`Preview ${index + 1}`}
-                          fill
-                          style={{ objectFit: 'contain' }}
-                          className="p-1"
-                        />
-
-                        {/* ส่วนนี้คือ overlay และปุ่มสำหรับลบไฟล์ */}
-                        {/* ซ่อนโดย default และแสดงขึ้นเมื่อ hover */}
-                        <div 
-                          className="
-                            absolute inset-0 
-                            bg-black/50
-                            opacity-0 
-                            group-hover:opacity-100 
-                            transition-opacity 
-                            flex 
-                            items-center 
-                            justify-center
-                          "
-                        >
-                        
-                          <button
-                            onClick={() => handleRemoveFile(file)}
-                          >
-                            <TrashIcon className="w-5 h-5 text-red-600" />
-                          </button>
-                        </div>
-                      </div>
-
-                    ))
-                    
-                  }
-                  {/* <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      multiple
-                      className="hidden"
-                      ref={fileInputRef} 
-                      onChange={handleFileChange}
-                    />
-                    <button
+                      {/* ส่วนนี้คือ overlay และปุ่มสำหรับลบไฟล์ */}
+                      {/* ซ่อนโดย default และแสดงขึ้นเมื่อ hover */}
+                      <div 
+                        className="
+                          absolute inset-0 
+                          bg-black/50
+                          opacity-0 
+                          group-hover:opacity-100 
+                          transition-opacity 
+                          flex 
+                          items-center 
+                          justify-center
+                        "
+                      >
                       
-                    >
-                      <PlusCircleIcon className="w-8 h-8 text-[rgb(82,94,99)] cursor-pointer"/>
-                    </button>
-                  </div> */}
-              </div>
-              
-            ) : (
-              <textarea
-                ref={textAreaRef} // อ้างอิง DOM element ด้วย ref
-                value={inputValue} // ผูกค่ากับ state
-                onChange={handleTextareaChange} // จัดการเมื่อค่าเปลี่ยน
-                onKeyDown={handleKeyDown} // จัดการเมื่อกดปุ่ม
-                placeholder="Enter a message" // Placeholder text
-                rows={1} // กำหนดจำนวนแถวเริ่มต้น
-                className="
-                  flex-1               // ทำให้กินพื้นที่ว่างทั้งหมด
-                  w-full               // ความกว้างเต็มพื้นที่
-                  bg-transparent       // พื้นหลังโปร่งใส
-                  text-gray-700        // สีตัวอักษร
-                  text-lg              // ขนาดตัวอักษร
-                  outline-none         // ไม่มีเส้นขอบตอน focus
-                  resize-none          // ป้องกันการปรับขนาดด้วยเบราว์เซอร์
-                  overflow-y-auto      // ให้มี scrollbar เมื่อข้อความยาวเกิน
-                  placeholder-gray-400 // สีของ placeholder
-                "
-                style={{ minHeight: `${MIN_HEIGHT}px`, maxHeight: `${MAX_HEIGHT}px` }} // กำหนดความสูงขั้นต่ำ/สูงสุด
-              />
-            )}
-          
+                        <button
+                          onClick={() => handleRemoveFile(file)}
+                        >
+                          <TrashIcon className="w-5 h-5 text-red-600" />
+                        </button>
+                      </div>
+                    </div>
 
-            {/* ส่วนไอคอนด้านข้าง (ปุ่มอัปโหลด/ส่ง) */}
-            <div className="flex items-center ml-4 space-x-2 relative">
-              
-              {/* ปุ่มอัปโหลดไฟล์ (แสดงเมื่อยังไม่มีไฟล์) */}
-              {uploadedFiles.length === 0 && (
-                <>
-                  {/* input type="file" ที่ถูกซ่อนไว้ */}
+                  ))
+                  
+                }
+                {/* <div  className="flex items-center justify-center w-[100px] h-[100px] shrink-0 group p-3 border-1 bg-[#EAECEC] rounded-xs cursor-pointer" onClick={handleButtonClick} >
                   <input 
                     type="file" 
                     accept="image/*" 
@@ -413,42 +396,103 @@ const ChatInput = () => {
                     ref={fileInputRef} 
                     onChange={handleFileChange}
                   />
-                  {/* ปุ่ม icon สำหรับคลิกเพื่อเลือกไฟล์ */}
-                  <button 
-                    onClick={handleButtonClick} 
-                    className="p-2 rounded-full  transition-colors"
+                  <button
+                    
                   >
-                    <Paperclip className="text-gray-500  hover:text-[#000000]" size={20} />
+                    <PlusCircleIcon className="w-8 h-8 text-[rgb(82,94,99)] cursor-pointer"/>
                   </button>
-                </>
-              )}
-
-              
-              {/* <div className=' absolute z-90 bottom-15 inline-block w-full text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-xs'>
-                    <MessageSquareMore className='w-5 h-5'/>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="#6a7282" d="M9.562 3a7.5 7.5 0 0 0-6.798 10.673l-.724 2.842a1.25 1.25 0 0 0 1.504 1.524c.75-.18 1.903-.457 2.93-.702A7.5 7.5 0 1 0 9.561 3Zm-6 7.5a6 6 0 1 1 3.33 5.375l-.244-.121l-.264.063c-.923.22-1.99.475-2.788.667l.69-2.708l.07-.276l-.13-.253a5.971 5.971 0 0 1-.664-2.747Zm11 10.5a7.475 7.475 0 0 1-5.1-2h.1c.718 0 1.415-.089 2.08-.257c.865.482 1.86.757 2.92.757c.96 0 1.866-.225 2.67-.625l.243-.121l.264.063c.922.22 1.966.445 2.74.61c-.175-.751-.414-1.756-.642-2.651l-.07-.276l.13-.253a5.971 5.971 0 0 0 .665-2.747a5.995 5.995 0 0 0-2.747-5.042a8.44 8.44 0 0 0-.8-2.047a7.503 7.503 0 0 1 4.344 10.263c.253 1.008.509 2.1.671 2.803a1.244 1.244 0 0 1-1.467 1.5a132.62 132.62 0 0 1-2.913-.64a7.476 7.476 0 0 1-3.088.663Z"/></svg>
-              </div> */}
-
-              <button 
-                onClick={handleSend} // เมื่อคลิก จะส่งข้อความ
-                disabled={isLoading}
-                className={`
-                  p-3 bg-[#000000] rounded-full flex items-center justify-center 
-                  ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-black/5 cursor-pointer'}
-                  transition-colors
-                `}
-                aria-label="Send message"
-              >
-                <Send className="text-white" size={20} />
-              </button>
-
-              
-              
-              
+                </div> */}
             </div>
+            
+          ) : (
+            <textarea
+              ref={textAreaRef} // อ้างอิง DOM element ด้วย ref
+              value={inputValue} // ผูกค่ากับ state
+              onChange={handleTextareaChange} // จัดการเมื่อค่าเปลี่ยน
+              onKeyDown={handleKeyDown} // จัดการเมื่อกดปุ่ม
+              placeholder="Enter a message" // Placeholder text
+              rows={1} // กำหนดจำนวนแถวเริ่มต้น
+              className="
+                flex-1               // ทำให้กินพื้นที่ว่างทั้งหมด
+                w-full               // ความกว้างเต็มพื้นที่
+                bg-transparent       // พื้นหลังโปร่งใส
+                text-gray-700        // สีตัวอักษร
+                text-lg              // ขนาดตัวอักษร
+                outline-none         // ไม่มีเส้นขอบตอน focus
+                resize-none          // ป้องกันการปรับขนาดด้วยเบราว์เซอร์
+                overflow-y-auto      // ให้มี scrollbar เมื่อข้อความยาวเกิน
+                placeholder-gray-400 // สีของ placeholder
+              "
+              style={{ minHeight: `${MIN_HEIGHT}px`, maxHeight: `${MAX_HEIGHT}px` }} // กำหนดความสูงขั้นต่ำ/สูงสุด
+            />
+          )}
+        
 
+          {/* ส่วนไอคอนด้านข้าง (ปุ่มอัปโหลด/ส่ง) */}
+          <div className="flex items-center ml-4 relative">
+            
+            {/* ปุ่มอัปโหลดไฟล์ (แสดงเมื่อยังไม่มีไฟล์) */}
+            {uploadedFiles.length === 0 && (
+              <>
+                {/* input type="file" ที่ถูกซ่อนไว้ */}
+                <input 
+                  type="file" 
+                  accept="image/*" 
+                  multiple
+                  className="hidden"
+                  ref={fileInputRef} 
+                  onChange={handleFileChange}
+                />
+                {/* ปุ่ม icon สำหรับคลิกเพื่อเลือกไฟล์ */}
+                <button 
+                  onClick={handleButtonClick} 
+                  className="p-2 rounded-full  transition-colors"
+                >
+                  <Paperclip className="text-gray-500  hover:text-[#000000]" size={20} />
+                </button>
+              </>
+            )}
+
+            {/* <button 
+              onClick={handleSend} // เมื่อคลิก จะส่งข้อความ
+              disabled={isLoading}
+              className={`
+                p-3 bg-[#000000] rounded-full flex items-center justify-center 
+                ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-black/5 cursor-pointer'}
+                transition-colors
+              `}
+              aria-label="Send message"
+            >
+              <Send className="text-white" size={20} />
+            </button> */}
+
+
+
+            
+            
+            
+
+
+            <button 
+              onClick={handleSend} // เมื่อคลิก จะส่งข้อความ
+              disabled={isLoading}
+              className={`
+                p-3 bg-[#000000] rounded-full flex items-center justify-center 
+                ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-black/5 cursor-pointer'}
+                transition-colors
+              `}
+              aria-label="Send message"
+            >
+              <Send className="text-white" size={20} />
+            </button>
+
+            
+            
+            
           </div>
+
         </div>
+      </div>
         
         {/* Modal Preview สำหรับไฟล์ที่อัปโหลด (ถ้ามี) */}
         <ImagePreviewUploaderModal 
