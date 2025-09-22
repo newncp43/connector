@@ -166,6 +166,7 @@ export interface SendMessageResponse {
 export interface UserData {
   Name: string;
   profileImage: string;
+  lazadaId: string;
   // อื่นๆ
 }
 
